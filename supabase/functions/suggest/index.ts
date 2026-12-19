@@ -75,7 +75,9 @@ Deno.serve(async (req) => {
       body: JSON.stringify({
         model: MODEL,
         temperature: 0.2,
-        max_tokens: 1200,
+        max_tokens: 2500,
+        // Answers need no visible reasoning; thinking would spend the token budget before the JSON.
+        chat_template_kwargs: { enable_thinking: false, thinking: false },
         messages: [
           { role: "system", content: "You fill job-application forms for the applicant. Never invent facts. Output JSON only." },
           { role: "user", content: prompt },
@@ -84,14 +86,15 @@ Deno.serve(async (req) => {
     });
     if (!r.ok) return json({ error: `NVIDIA error ${r.status}`, detail: (await r.text()).slice(0, 300) }, 502);
     // Reasoning models may think aloud before the JSON; keep only what follows the reasoning.
-    const raw: string = (await r.json()).choices?.[0]?.message?.content ?? "";
+    const choice = (await r.json()).choices?.[0] ?? {};
+    const raw: string = choice.message?.content || choice.message?.reasoning_content || "";
     const text = raw.includes("</think>") ? raw.slice(raw.lastIndexOf("</think>") + 8) : raw;
     try {
       const allowed = new Set(ask.map((f) => f.id));
       answers = (JSON.parse(text.slice(text.indexOf("{"), text.lastIndexOf("}") + 1)).answers ?? [])
         .filter((a: { id?: string }) => a && allowed.has(String(a.id)));
     } catch {
-      return json({ error: "Model reply was not JSON", detail: text.slice(0, 300) }, 502);
+      return json({ error: "Model reply was not JSON", finish: choice.finish_reason, detail: text.slice(0, 300) }, 502);
     }
   }
 
