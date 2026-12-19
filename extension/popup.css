@@ -10,3 +10,4 @@ form{display:flex;flex-direction:column;gap:8px}
 label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:#6b6b73}
 input{height:34px;border:0;border-radius:10px;background:#f4f4f5;padding:0 10px;font:14px Manrope,system-ui,sans-serif;color:#0b0b0c}
 @media (prefers-reduced-motion:reduce){button{transition:none}}
+.who{margin-left:auto;font:500 12px Manrope,system-ui,sans-serif;color:#6b6b73;max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}

@@ -8,6 +8,7 @@
 <script src="./_runtime/react-dom.js"></script>
 <script src="./_runtime/support.js"></script>
 <script src="./experience-fact.js"></script>
+<script src="./auth.js"></script>
 </head>
 <body>
 <x-dc>
@@ -271,8 +272,26 @@ class Component extends DCLogic {
       toast: '', preview: null, pendingYears: null, learnStatus: ''
     };
   }
-  componentDidMount() { this.mq = window.matchMedia('(prefers-reduced-motion: reduce)'); }
-  componentWillUnmount() { this.timers.forEach(clearTimeout); }
+  componentDidMount() {
+    this.mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    // Signed in: the open-ended answer is drafted by the suggest function instead of the sample text.
+    this.offAuth = window.FillAuth && window.FillAuth.onChange((u) => { if (u && !this.drafted) { this.drafted = true; this.draftWhy(); } });
+  }
+  componentWillUnmount() { this.timers.forEach(clearTimeout); this.offAuth && this.offAuth(); }
+  profileFor(edits) {
+    const p = { employer: this.employer };
+    const map = {};
+    (edits || []).forEach(([k, v]) => { map[k] = v; });
+    this.base().forEach((b) => { if (b.id !== 'why') p[b.label] = map[b.id] ?? this.state.f[b.id].value; });
+    return p;
+  }
+  whyField() { const b = this.base().find((x) => x.id === 'why'); return { id: 'why', label: b.label }; }
+  draftWhy() {
+    window.FillAuth.suggest({ fields: [this.whyField()], profile: this.profileFor() }).then((r) => {
+      const a = r && r.answers && r.answers.find((x) => x.id === 'why' && x.value);
+      if (a && !this.state.f.why.filled && !this.state.f.why.updated) this.patch('why', { value: String(a.value) });
+    });
+  }
   later(fn, ms) { const t = setTimeout(fn, this.mq && this.mq.matches ? 0 : ms); this.timers.push(t); }
   patch(id, obj) { const f = { ...this.state.f }; f[id] = { ...f[id], ...obj }; this.setState({ f }); }
   glow(id, delay, extra) { const cur = this.state.f[id]; this.patch(id, { g: cur.g + 1, delay: delay || 0, ...(extra || {}) }); }
@@ -352,7 +371,19 @@ class Component extends DCLogic {
     if (years !== null) edits.find(([fieldId]) => fieldId === id)[1] = String(years);
     this.setState({ changing: null, rewriting: id, changeText: '' });
     edits.sort((a, b) => (a[0] === id ? -1 : b[0] === id ? 1 : 0));
-    this.later(() => this.setState({ rewriting: null, preview: { id, edits, years } }), 1100);
+    const show = () => this.setState({ rewriting: null, preview: { id, edits, years } });
+    const whyEdit = edits.find(([k]) => k === 'why');
+    if (whyEdit && window.FillAuth && window.FillAuth.user) {
+      // Signed in: the suggest function rewrites the open-ended answer; the rule-based draft is the fallback.
+      window.FillAuth.suggest({ fields: [this.whyField()], profile: this.profileFor(edits), current: { why: this.state.f.why.value }, note: correction })
+        .then((r) => {
+          const a = r && r.answers && r.answers.find((x) => x.id === 'why' && x.value);
+          if (a) whyEdit[1] = String(a.value);
+          if (this.state.rewriting === id) show();
+        });
+      return;
+    }
+    this.later(show, 1100);
   }
   commit(id, edits, years) {
     const touchesExperience = edits.some(([fieldId]) => fieldId === 'exp');

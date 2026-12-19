@@ -17,7 +17,7 @@ window.__fillRun = function (profile) {
   const HOLD = /salary|ctc|compensation|notice\s*period|sponsor|visa|work\s*authori|backlog|relocat|declar|i\s*agree|consent/i;
 
   const css = document.createElement('style');
-  css.textContent = '.fill-done{outline:2px solid #2fb35a!important;outline-offset:2px;border-radius:6px}.fill-hold{outline:2px dashed #e0a400!important;outline-offset:2px;border-radius:6px}';
+  css.textContent = '.fill-done{outline:2px solid #2fb35a!important;outline-offset:2px;border-radius:6px}.fill-hold{outline:2px dashed #e0a400!important;outline-offset:2px;border-radius:6px}.fill-ai{outline:2px solid #e0a400!important;outline-offset:2px;border-radius:6px}';
   document.head.appendChild(css);
 
   function questions() {
@@ -39,12 +39,32 @@ window.__fillRun = function (profile) {
   }
 
   let filled = 0, held = 0, skipped = 0;
+  const ask = [];
   for (const q of questions()) {
     if (!q.input || q.input.value) continue;
     if (HOLD.test(q.label)) { q.box.classList.add('fill-hold'); held++; continue; }
     const rule = RULES.find(([, re]) => re.test(q.label));
     const v = rule && profile[rule[0]];
-    if (v) { setValue(q.input, String(v)); q.box.classList.add('fill-done'); filled++; } else skipped++;
+    if (v) { setValue(q.input, String(v)); q.box.classList.add('fill-done'); filled++; continue; }
+    skipped++;
+    // Left for the suggest function: tag the field so its answer can be placed later.
+    const id = 'q' + ask.length;
+    q.input.dataset.fillQ = id;
+    ask.push({ id, label: q.label.trim().slice(0, 200) });
   }
-  return { filled, held, skipped };
+  window.__fillState = { setValue };
+  return { filled, held, skipped, ask };
+};
+
+// Places AI suggestions into the fields tagged by __fillRun. They are outlined amber: check before sending.
+window.__fillApply = function (answers) {
+  let n = 0;
+  for (const a of answers || []) {
+    const el = document.querySelector('[data-fill-q="' + CSS.escape(String(a.id)) + '"]');
+    if (!el || el.value || !a.value) continue;
+    window.__fillState.setValue(el, String(a.value));
+    (el.closest('[role="listitem"]') || el).classList.add('fill-ai');
+    n++;
+  }
+  return n;
 };

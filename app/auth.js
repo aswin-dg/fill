@@ -1,7 +1,7 @@
 // Google sign-in through Supabase Auth. The publishable key is safe in the browser.
 (function () {
-  const URL = 'https://nuwvyzrndtzwghzlaqwf.supabase.co';
-  const KEY = 'sb_publishable_ACxLBcoONZxm9eg5XYaa_A_PgJ2hcNY';
+  const URL = 'https://wawbhgynujxjtvynsrjk.supabase.co';
+  const KEY = 'sb_publishable_airxQIZDmT-UkUDmO6Tvkg_kHUhopto';
   let client = null;
   const listeners = new Set();
   let user = null;
@@ -31,5 +31,13 @@
       return client.auth.signInWithOAuth({ provider: 'google', options: { redirectTo, scopes: 'openid email profile' } });
     },
     async signOut() { if (client) await client.auth.signOut(); },
+    // AI suggestions from the `suggest` edge function. Signed-in users only; resolves to null on any failure.
+    async suggest(body) {
+      if (!client || !user) return null;
+      try {
+        const { data, error } = await client.functions.invoke('suggest', { body });
+        return error ? null : data;
+      } catch (e) { return null; }
+    },
   };
 })();

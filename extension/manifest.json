@@ -3,7 +3,21 @@
   "name": "Fill",
   "version": "0.1.0",
   "description": "Suggests answers for web forms from your profile. You review every answer. Fill never submits.",
-  "permissions": ["storage", "activeTab", "scripting"],
-  "action": { "default_popup": "popup.html", "default_title": "Fill" },
-  "icons": { "128": "icon.png" }
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAkIBynCCBFcpho/yTf+kkuMMcSq97Fz9Yog6pHI5sPTnmMwAwDngip5meR3vTFRF8YYMe87T/6DpJ+uyfVk1gSNbz7sadICvIbed9k2hbnGA9aI1nzXluIsc9ziiTvB+za+pSJRlVv8EUWcpOuvJABid7NzXYOsyU/nmGCnOF5mkWl24bnGutfTvV/RpHj1/K3nFRWXGlDc6CTeKZ9ujaFq40Be+vvEPNAKpjVgeX7UgipjId/hqqSon4tzs5hpi/l9Bzc5d11zO7Hua2wVKmwQPB+aXCE10BFJcfYmBjPAvB3Dq0z9vpvZnvROnByI0/ebMdpvs/UXjMtwo3SgLFswIDAQAB",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting",
+    "identity"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Fill"
+  },
+  "icons": {
+    "128": "icon.png"
+  }
 }

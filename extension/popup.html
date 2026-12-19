@@ -5,11 +5,12 @@
 <link rel="stylesheet" href="popup.css">
 </head>
 <body>
-  <header><span class="logo"></span><b>Fill</b></header>
+  <header><span class="logo"></span><b>Fill</b><span id="who" class="who"></span></header>
   <section id="main">
     <button id="go" class="go">Fill this page</button>
     <p id="out" class="muted"></p>
     <button id="edit" class="ghost">Profile</button>
+    <button id="auth" class="ghost">Sign in with Google</button>
   </section>
   <form id="profile" hidden>
     <label>Full name<input name="name"></label>

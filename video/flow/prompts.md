@@ -52,3 +52,14 @@ Model: Veo 3.1 Fast, reference-to-video, landscape (check `flow_list_models` for
 | K11-trackpad | K11 (ref R0-a) | c86a14db-3c01-4860-82da-9ea83cdf64f6 | keep: index finger on trackpad, thumb natural, fairy-light bokeh |
 
 Video plan: animate each keyframe as a start frame with Veo 3.1 Lite `veo_3_1_i2v_s_lite_6s` (6 s, 720p, 5 credits each), then free 1080p upscale on keepers.
+
+## Clips (Veo 3.1 Lite i2v, 16:9, 8 s delivered, 10 credits each)
+
+| clip | from | media id | verdict |
+|---|---|---|---|
+| C1-face | K1 | fee1b393-eece-440c-a453-1fbf6ca7101b | keep: slow push to her face, blinks, no drift; 1080p upscaled |
+| C2-shoulder | K2 | ee906bc8-979c-4d86-968a-b09e76436171 | keep: steady typing, screen blurred white (composite UI); 1080p upscaled |
+| C8-leanback | K8 | b146b8c8-2b19-404c-82a0-6c8c72969db2 | keep: stops typing, leans back, real smile; hands clean; 1080p upscaled |
+| C11-trackpad | K11 | d83b84fa…, 5029df1a… | failed twice: PUBLIC_ERROR_AUDIO_FILTERED (refunded). Next: new keyframe that includes her (e.g. her hand + hoodie sleeve) or use the K11 still with a slow push in the edit |
+
+Veo watermark: small "Veo" at the bottom right; crop or scale 1.05 in the edit.
