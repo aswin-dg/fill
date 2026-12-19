@@ -42,7 +42,7 @@ What the viewer should feel at the end: *I want this before my next application.
 
 ## 4. Images and video (Flow)
 
-**Character first** (`flow_create_character`): *Priya, 22, South Indian woman, final-year engineering
+**Character first.** `flow_create_character` portraits can't be used as ingredients, so make one reference still of Priya in her room (`flow/prompts.md` R0) and pass its media id to every other still and clip. Her look: *Priya, 22, South Indian woman, final-year engineering
 student, shoulder-length black hair tied loosely, round glasses, oversized grey hoodie, tired but focused.*
 Use the same character id in every shot. Before generating anything, make one Nano Banana still per Flow
 shot (shots 1, 2, 8, 11) as the keyframe, and check it for face, hoodie and room continuity.
