@@ -60,6 +60,7 @@ Video plan: animate each keyframe as a start frame with Veo 3.1 Lite `veo_3_1_i2
 | C1-face | K1 | fee1b393-eece-440c-a453-1fbf6ca7101b | keep: slow push to her face, blinks, no drift; 1080p upscaled |
 | C2-shoulder | K2 | ee906bc8-979c-4d86-968a-b09e76436171 | keep: steady typing, screen blurred white (composite UI); 1080p upscaled |
 | C8-leanback | K8 | b146b8c8-2b19-404c-82a0-6c8c72969db2 | keep: stops typing, leans back, real smile; hands clean; 1080p upscaled |
-| C11-trackpad | K11 | d83b84fa…, 5029df1a… | failed twice: PUBLIC_ERROR_AUDIO_FILTERED (refunded). Next: new keyframe that includes her (e.g. her hand + hoodie sleeve) or use the K11 still with a slow push in the edit |
+| C11-trackpad | K11 | d83b84fa…, 5029df1a… | failed twice: PUBLIC_ERROR_AUDIO_FILTERED (hands-only image; no sound words did not help) |
+| C11-lid | K11b-trackpad (90d5b8ac-7c4a-4a96-807c-e0678a24387a, her in profile, hand on trackpad) | a909d82e-cb92-4134-b823-b21e2c50ff47 | keep: taps, smiles, closes the lid; hands clean; prompt had no sound words; 1080p upscaled |
 
 Veo watermark: small "Veo" at the bottom right; crop or scale 1.05 in the edit.
