@@ -1,0 +1,110 @@
+{
+  "voice": "Kokoro hf_alpha (Indian English, female)",
+  "alt_voice": "Kokoro af_heart (neutral US, female)",
+  "sample_rate": 48000,
+  "loudness": "each line -16 LUFS, peak -3 dBTP",
+  "film_length": 62,
+  "full_track": "voiceover/fill-vo-hf_alpha-62s.wav",
+  "cues": [
+    {
+      "id": "V1",
+      "text": "Third application tonight. Same questions. Again.",
+      "in": 0.6,
+      "out": 3.64,
+      "duration": 3.04,
+      "file": "voiceover/hf_alpha/V1.wav",
+      "alt_file": "voiceover/af_heart/V1.wav",
+      "beat": "C1 her tired face"
+    },
+    {
+      "id": "V2",
+      "text": "Fill already knows your answers, and shows where each one came from.",
+      "in": 4.4,
+      "out": 8.16,
+      "duration": 3.76,
+      "file": "voiceover/hf_alpha/V2.wav",
+      "alt_file": "voiceover/af_heart/V2.wav",
+      "beat": "Fill toast, then Email card source"
+    },
+    {
+      "id": "V3",
+      "text": "Amber means: check this one.",
+      "in": 12.6,
+      "out": 14.38,
+      "duration": 1.78,
+      "file": "voiceover/hf_alpha/V3.wav",
+      "alt_file": "voiceover/af_heart/V3.wav",
+      "beat": "Amber Years of experience card"
+    },
+    {
+      "id": "V4",
+      "text": "Wrong? Just say it.",
+      "in": 17.6,
+      "out": 18.84,
+      "duration": 1.24,
+      "file": "voiceover/hf_alpha/V4.wav",
+      "alt_file": "voiceover/af_heart/V4.wav",
+      "beat": "Change box opens, typing starts"
+    },
+    {
+      "id": "V5",
+      "text": "One note fixes the related answers too. As suggestions. Nothing gets filled behind your back.",
+      "in": 24.6,
+      "out": 30.27,
+      "duration": 5.67,
+      "file": "voiceover/hf_alpha/V5.wav",
+      "alt_file": "voiceover/af_heart/V5.wav",
+      "beat": "Three Updated fields"
+    },
+    {
+      "id": "V6",
+      "text": "Save it once. The next form already knows.",
+      "in": 31.6,
+      "out": 34.27,
+      "duration": 2.67,
+      "file": "voiceover/hf_alpha/V6.wav",
+      "alt_file": "voiceover/af_heart/V6.wav",
+      "beat": "Save to Profile"
+    },
+    {
+      "id": "V7",
+      "text": "Fill all. It never submits.",
+      "in": 37.0,
+      "out": 38.92,
+      "duration": 1.92,
+      "file": "voiceover/hf_alpha/V7.wav",
+      "alt_file": "voiceover/af_heart/V7.wav",
+      "beat": "Fill all, then Not submitted"
+    },
+    {
+      "id": "V8",
+      "text": "Your resume is already in Drive. Look, then upload.",
+      "in": 43.0,
+      "out": 46.47,
+      "duration": 3.47,
+      "file": "voiceover/hf_alpha/V8.wav",
+      "alt_file": "voiceover/af_heart/V8.wav",
+      "beat": "Found card, preview, Upload"
+    },
+    {
+      "id": "V9",
+      "text": "You check. You press Submit.",
+      "in": 50.6,
+      "out": 52.35,
+      "duration": 1.75,
+      "file": "voiceover/hf_alpha/V9.wav",
+      "alt_file": "voiceover/af_heart/V9.wav",
+      "beat": "Confirm tick, Submit press"
+    },
+    {
+      "id": "V10",
+      "text": "Fill. Forms that already know you.",
+      "in": 58.6,
+      "out": 60.57,
+      "duration": 1.97,
+      "file": "voiceover/hf_alpha/V10.wav",
+      "alt_file": "voiceover/af_heart/V10.wav",
+      "beat": "End card"
+    }
+  ]
+}

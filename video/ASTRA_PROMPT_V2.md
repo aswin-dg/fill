@@ -118,3 +118,10 @@ Fix and re-render if any of these is true:
 - `video/renders/vo-cues-v2.md`: exact in and out times for V1–V10.
 - `video/REVIEW.md` updated, with the frame sheets.
 - Commit to `main` and add a line to `HANDOFF.md`.
+
+## Voiceover (ready)
+
+The voice is already made: `video/voiceover/README.md` and `vo-cues.json`. The ten lines are trimmed WAVs in
+`video/voiceover/hf_alpha/`, and `fill-vo-hf_alpha-62s.wav` holds the whole track with the lines placed.
+Cut the picture to those cues and mix the voice in (duck the music 6 dB). Deliver `fill-demo-v2.mp4`
+with the voice, as well as the no-VO version.

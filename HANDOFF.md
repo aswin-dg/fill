@@ -162,3 +162,6 @@ Compare answers within the current application, including a suggestion under rev
 
 - 2026-12-19: Astra cut v1 reviewed against the reference film (local ~/Downloads/proxy.whatships.com-2.mp4, not committed). Breakdown and gaps in `video/REFERENCE_BREAKDOWN.md`; round-2 prompt `video/ASTRA_PROMPT_V2.md`; ElevenLabs settings and script `video/voiceover/ELEVENLABS.md`.
 - 2026-12-19: Story fixed to one person, one form (`video/STORY.md`). Fill.dc.html now has a found Drive resume card under Resume (PDF) with Review → preview sheet → Upload into the real file input; live "need you" count. Sample resume in `app/samples/`. Not yet deployed to workers.dev.
+- Round 2 follows STORY.md and the new résumé flow in d4ed1a8. Reviewed the reference contact sheet and ten voice targets. One Lumen application, isolated native components, no Orbit or document tour. V1 retained separately.
+- Round 2 capture in video/stage/capture.py runs the actual local Lumen flow. Checked the found document, preview, browser FileList and 2 → 1 → 0 pending actions. The Drive result is the bundled sample. The one-form brief supersedes the older Learned/Orbit shot request.
+- 2026-12-19: Voiceover generated (Kokoro hf_alpha, local) in `video/voiceover/` with `vo-cues.json`; Astra prompt points to it.
