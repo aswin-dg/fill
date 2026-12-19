@@ -8,7 +8,10 @@ Submission build in progress. Repo layout: `app/` web prototype (live demo), `ex
 - Google sign-in: Supabase project `fill` (ref `nuwvyzrndtzwghzlaqwf`, org shipit-practice, free). `app/auth.js` uses the publishable key and PKCE. Main → Google → Building shows the signed-in email. **Blocked on the owner:** create a Google OAuth client and enable the Google provider in Supabase, then add the live URL and `http://127.0.0.1:8742/**` to Auth → URL configuration. Until then the button returns "provider is not enabled".
 - Extension: `extension/` MV3, popup with a profile form and "Fill this page". Fills matching text answers, outlines them green, outlines salary, CTC, notice period, sponsorship, backlogs, relocation and declarations amber without filling them, never submits. Logic checked against `tests/fixture/form.html` (3 filled, 2 held, 1 left). Not yet loaded in real Chrome on a real Google Form.
 - Idea 2 (review by consequence): requirements and plan written in [docs/plans/2026-12-19-fill-review-by-consequence-plan.md](docs/plans/2026-12-19-fill-review-by-consequence-plan.md). The user asked to brainstorm and plan more before building; open questions Q1–Q4 are listed there. Not built.
-- Next: public repo `aswin-dg/fill`, demo video, submission title and description.
+- Repo: https://github.com/aswin-dg/fill (public, main).
+- Submission text: [docs/SUBMISSION.md](docs/SUBMISSION.md) (title, track, links, description).
+- Demo video: HyperFrames. Three storylines are in [video/STORYLINES.md](video/STORYLINES.md); waiting for the owner to pick one (A recommended). Build nothing until it's picked. After that: capture the live screens, write `video/SPEC.md`, build, check, review, preview, then render `video/renders/fill-demo.mp4`. The owner uploads it to YouTube.
+- Next concrete action: storyline pick, then the video. In parallel the owner sets up Google OAuth (steps in the closing message of 2026-12-19).
 
 ## Earlier history (Codex)
 
