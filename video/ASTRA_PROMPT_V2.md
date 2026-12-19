@@ -14,8 +14,11 @@ film at `~/Downloads/proxy.whatships.com-2.mp4`. Watch it frame by frame before 
 the `watch` skill or ffmpeg sheets.
 
 Read these first:
-- `video/REFERENCE_BREAKDOWN.md`: the measured breakdown of the reference, what was wrong with your
-  cut, and the new 60 s chapter table. **That table is the brief.**
+- `video/STORY.md`: **the brief.** Priya fills one Lumen Labs application from the empty form to
+  pressing Submit herself. It lists the 11 beats, times and voice cues, and the breaks in your first
+  cut. There's no "Bring your own documents" page and no Orbit form.
+- `video/REFERENCE_BREAKDOWN.md`: the measured breakdown of the reference and what was wrong with your
+  cut.
 - `video/voiceover/ELEVENLABS.md`: the voice lines and target in-points. The voice is recorded after
   you, so leave the space.
 - `video/ASTRA_PROMPT.md`: every skill, repo, model and asset you can use, plus the four hard rules.
@@ -29,8 +32,9 @@ Read these first:
 
 1. **Isolate real components, don't film pages.**
    - Build a stage page in `video/stage/`. It loads the app's own CSS and component markup from
-     `app/Fill.dc.html` and the other pages: answer card, Change box, Remember prompt, done panel,
-     field rows, toast.
+     `app/Fill.dc.html`: the toast, answer card, Change box, Remember prompt, done panel, field rows,
+     the new **found resume card**, the **resume preview sheet** and the attached-file row. Or drive the
+     real page at `http://127.0.0.1:8742/Fill.dc.html` and crop to one component per beat.
    - It renders **one component at a time**, centred on the ground at 1.5× CSS size.
    - No browser chrome and no full page. Show a field row only when the chapter needs it.
    - The states come from the app's real logic or its real DOM. Never redraw them in AI or in Figma.
@@ -65,10 +69,10 @@ Read these first:
    - Three huge, heavily blurred colour fields in the lower third, drifting slowly. Use Fill's own
      colours at low saturation: blue `#2f7df6`, the amber of the "check" dot and the green of "sure".
    - No dark backgrounds and no glass.
-7. **Step pills** at the top right of every panel: Source → Check → Say → Learn → Submit, ticking
-   once per chapter.
+7. **Step pills** at the top right of every panel: Source → Check → Say → Fill → Resume → Submit,
+   ticking once per chapter.
 8. **Footage only as bookends.**
-   - C1 opens (0–3.2 s); C11 closes (53–56 s).
+   - C1 opens (0–3.2 s); C11 closes (55–58 s), after her Submit press.
    - Each dissolves through a blur-and-brighten into the white ground, and back.
    - No hard cuts anywhere in the film.
 9. **Climax.** The click on Submit application gets weight: a 0.97 press, a low soft thump, and the
@@ -94,6 +98,7 @@ frame sheets at:
 - each title at full sharpness;
 - each morph mid-way;
 - the typing slowdown;
+- the found resume card, the preview sheet and the file landing in the Resume field;
 - the three "Updated" tags;
 - "Learned";
 - "Not submitted";
@@ -109,7 +114,7 @@ Fix and re-render if any of these is true:
 
 ## Deliver
 
-- `video/renders/fill-demo-v2-no-vo.mp4`: 1920×1080, 30 or 60 fps, H.264, about 60 s.
-- `video/renders/vo-cues-v2.md`: exact in and out times for V1–V9.
+- `video/renders/fill-demo-v2-no-vo.mp4`: 1920×1080, 30 or 60 fps, H.264, about 62 s.
+- `video/renders/vo-cues-v2.md`: exact in and out times for V1–V10.
 - `video/REVIEW.md` updated, with the frame sheets.
 - Commit to `main` and add a line to `HANDOFF.md`.

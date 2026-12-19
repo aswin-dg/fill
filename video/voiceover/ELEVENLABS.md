@@ -1,8 +1,8 @@
 # ElevenLabs voiceover: Fill demo
 
 The voice is recorded last, after the picture is locked. Use the exact in-points from Astra's
-`video/renders/vo-cues.md` for the final cut. The times below are the targets for the new
-60-second chapter cut (see `video/ASTRA_PROMPT_V2.md`).
+`video/renders/vo-cues.md` for the final cut. The times below are the targets for the 62-second
+one-form story in `video/STORY.md`.
 
 ## Voice
 
@@ -45,23 +45,21 @@ Option B: Voice Design (if no Library voice fits). Prompt:
 
 ## Script
 
-Target length: 60 s film, about 30 s of voice. Each line lands on the beat in the third column.
+Target length: 62 s film (see `video/STORY.md`), about 30 s of voice. Each line lands on the beat in the
+third column.
 
 | # | Line (paste exactly) | Lands on | Target in | Max length |
 |---|---|---|---|---|
 | V1 | Third application tonight. Same questions. Again. | Priya's tired face (C1) | 0.6 s | 2.8 s |
-| V2 | Fill already knows your answers, <break time="0.2s" /> and shows where each one came from. | First answer card, source line | 4.6 s | 4.8 s |
-| V3 | Amber means: check this one. | Amber "Years of experience" card | 11.4 s | 2.2 s |
-| V4 | Wrong? Just say it. | Change box opens, typing starts | 18.2 s | 1.8 s |
-| V5 | One note fixes the related answers too. As suggestions. <break time="0.3s" /> Nothing gets filled behind your back. | Pull-back to three "Updated" fields | 26.0 s | 6.0 s |
-| V6 | Save it once. | Cursor on "Save to Profile" | 34.0 s | 1.2 s |
-| V7 | Next form, different company. Fill already knows. | "Learned" on the Orbit form | 39.0 s | 3.4 s |
-| V8 | Fill all. It never submits. <break time="0.3s" /> You check. You press Submit. | Fill all → "Not submitted" → her click | 46.0 s | 4.8 s |
-| V9 | Fill. Forms that already know you. | End card | 56.4 s | 2.6 s |
-
-Optional, only if the documents chapter stays in the cut:
-
-| V2b | Or drop in your résumé. Fill reads it right here, in this tab. | Documents panel | after V2 | 3.4 s |
+| V2 | Fill already knows your answers, <break time="0.2s" /> and shows where each one came from. | Fill toast, then the Email card's source | 4.4 s | 4.8 s |
+| V3 | Amber means: check this one. | Amber "Years of experience" card | 12.6 s | 2.2 s |
+| V4 | Wrong? Just say it. | Change box opens, typing starts | 17.6 s | 1.8 s |
+| V5 | One note fixes the related answers too. As suggestions. <break time="0.3s" /> Nothing gets filled behind your back. | Three "Updated" fields | 24.6 s | 6.0 s |
+| V6 | Save it once. The next form already knows. | Save to Profile | 31.6 s | 3.0 s |
+| V7 | Fill all. It never submits. | Fill all → "Not submitted" | 37.0 s | 2.4 s |
+| V8 | Your resume is already in Drive. <break time="0.2s" /> Look, then upload. | Found card → preview → Upload | 43.0 s | 3.6 s |
+| V9 | You check. You press Submit. | Confirm tick → Submit press | 50.6 s | 2.4 s |
+| V10 | Fill. Forms that already know you. | End card | 58.6 s | 2.6 s |
 
 ## Mix (done in the edit)
 

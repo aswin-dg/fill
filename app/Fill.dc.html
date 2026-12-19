@@ -40,6 +40,10 @@ textarea.inp{height:112px;padding:10px 12px;resize:none;line-height:1.5}
 @keyframes flow{to{background-position:-300% 0}}
 input::placeholder,textarea::placeholder{color:#8a8a92}
 @media (prefers-reduced-motion: reduce){.tagIn,.card,.pill,.skel,.card.busy::after,.flow::after{animation:none}}
+.doc-scrim{animation:scrimIn 220ms ease-out both}.doc-sheet{animation:sheetIn 360ms cubic-bezier(.32,.72,0,1) both;transform-origin:50% 60%}
+@keyframes scrimIn{from{opacity:0}}@keyframes sheetIn{from{opacity:0;transform:translateY(12px) scale(.96)}}
+@media (prefers-reduced-motion: reduce){.doc-scrim,.doc-sheet{animation:none}}
+.resume-field{position:relative}
 .stack{box-shadow:0 1px 2px rgb(0 0 0/.04), 0 14px 34px rgb(0 0 0/.06)!important}
 .go{background:linear-gradient(180deg,#58adff 0%,#2b8cf7 100%);color:#fff}
 .rb{display:grid;place-items:center;border:0;border-radius:999px;background:#b5b5b8;color:#fff;cursor:pointer}
@@ -157,18 +161,60 @@ input::placeholder,textarea::placeholder{color:#8a8a92}
           </div>
         </sc-for>
 
-        <div>
-          <span style="display: block; font: 600 13px Manrope, sans-serif; margin-bottom: 6px; color: #27272a">Resume (PDF)</span>
-          <div style="height: 44px; border: 1px dashed {{leftBorder}}; border-radius: 10px; display: flex; align-items: center; padding: 0 12px; color: #6b6b73; font-size: 13px; gap: 8px">
-            <svg fill="none" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.99994 17C2.99994 17.93 2.99994 18.395 3.10216 18.7765C3.37956 19.8117 4.18821 20.6204 5.22348 20.8978C5.60498 21 6.06997 21 6.99994 21L16.9999 21C17.9299 21 18.3949 21 18.7764 20.8978C19.8117 20.6204 20.6203 19.8117 20.8977 18.7765C20.9999 18.395 20.9999 17.93 20.9999 17" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path><path d="M16.5 7.49993C16.5 7.49993 13.1858 2.99997 12 2.99996C10.8141 2.99995 7.50002 7.49996 7.50002 7.49996M12 3.99996V16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg>Choose file
-          </div>
+        <div class="resume-field">
+          <label for="resume" style="display: block; font: 600 13px Manrope, sans-serif; margin-bottom: 6px; color: #27272a">Resume (PDF)</label>
+          <input id="resume" name="resume" type="file" accept="application/pdf" onChange="{{onResumeFile}}" style="position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none">
+          <sc-if value="{{resumeEmpty}}" hint-placeholder-val="{{true}}">
+            <label for="resume" class="press" style="height: 44px; border: 1px dashed {{resumeBorder}}; border-radius: 10px; display: flex; align-items: center; padding: 0 12px; color: #6b6b73; font-size: 13px; gap: 8px; cursor: pointer; box-sizing: border-box">
+              <svg fill="none" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.99994 17C2.99994 17.93 2.99994 18.395 3.10216 18.7765C3.37956 19.8117 4.18821 20.6204 5.22348 20.8978C5.60498 21 6.06997 21 6.99994 21L16.9999 21C17.9299 21 18.3949 21 18.7764 20.8978C19.8117 20.6204 20.6203 19.8117 20.8977 18.7765C20.9999 18.395 20.9999 17.93 20.9999 17" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path><path d="M16.5 7.49993C16.5 7.49993 13.1858 2.99997 12 2.99996C10.8141 2.99995 7.50002 7.49996 7.50002 7.49996M12 3.99996V16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg>Choose file
+            </label>
+          </sc-if>
+          <sc-if value="{{resumeAttached}}" hint-placeholder-val="{{false}}">
+            <div class="gw sure tagIn" style="height: 44px; border: 1px solid #d4d4d8; border-radius: 10px; display: flex; align-items: center; padding: 0 6px 0 8px; gap: 9px; box-sizing: border-box; background: #fff">
+              <img src="./samples/resume-thumb.jpg" alt="" width="22" height="31" style="border-radius: 3px; box-shadow: 0 0 0 1px #e4e4e7; flex: none">
+              <span style="flex: 1; min-width: 0; font: 600 13px Manrope, sans-serif; color: #0b0b0c; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{resumeName}}</span>
+              <span style="font: 500 12px Manrope, sans-serif; color: #6b6b73; white-space: nowrap">{{resumeSize}}</span>
+              <button class="press rb" type="button" aria-label="Remove resume" onClick="{{removeResume}}" style="width: 28px; height: 28px; flex: none"><svg fill="none" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9991 19L5 5.00098" stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8"></path><path d="M19 5L5.00092 18.999" stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8"></path></svg></button>
+              <span class="bar"></span>
+            </div>
+          </sc-if>
+          <sc-if value="{{resumeFound}}" hint-placeholder-val="{{true}}">
+            <div class="found-doc tagIn" style="margin-top: 10px; display: flex; align-items: center; gap: 12px; padding: 10px 10px 10px 10px; border-radius: 16px; background: #f4f4f5">
+              <button class="press" type="button" aria-label="Preview resume" onClick="{{openResume}}" style="padding: 0; border: 0; background: none; cursor: pointer; flex: none; line-height: 0"><img src="./samples/resume-thumb.jpg" alt="" width="40" height="56" style="border-radius: 5px; box-shadow: 0 0 0 1px #e4e4e7, 0 2px 6px rgb(0 0 0/.08)"></button>
+              <div style="flex: 1; min-width: 0">
+                <div style="font: 600 13px 'Inter Tight', sans-serif; color: #111111; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Priya_Raman_Resume.pdf</div>
+                <div style="margin-top: 2px; display: flex; align-items: center; gap: 6px; font: 600 12px 'Inter Tight', sans-serif; color: #8e8e93"><span style="width: 7px; height: 7px; border-radius: 999px; background: #2fb35a"></span>Drive · 2 days ago</div>
+              </div>
+              <button class="press" type="button" onClick="{{openResume}}" style="height: 34px; padding: 0 14px; border: 0; border-radius: 999px; background: #ffffff; color: #111111; font: 600 13px 'Inter Tight', sans-serif; cursor: pointer; flex: none">Review</button>
+            </div>
+          </sc-if>
         </div>
-        <label style="display: flex; align-items: center; gap: 10px; align-self: end; height: 44px; padding: 0 12px; border: 1px dashed {{leftBorder}}; border-radius: 10px; font: 500 13px Manrope, sans-serif; color: #27272a">
-          <input type="checkbox">I confirm these details are true
+        <label style="display: flex; align-items: center; gap: 10px; align-self: start; margin-top: 28px; height: 44px; padding: 0 12px; border: 1px dashed {{confirmBorder}}; border-radius: 10px; font: 500 13px Manrope, sans-serif; color: #27272a; box-sizing: border-box">
+          <input id="confirm" type="checkbox" checked="{{confirmed}}" onChange="{{toggleConfirm}}">I confirm these details are true
         </label>
       </div>
       <button style="margin-top: 28px; height: 46px; padding: 0 28px; border: 0; border-radius: 8px; background: #6d28d9; color: #ffffff; font: 700 15px Georgia, serif">Submit application</button>
     </div>
+
+    <sc-if value="{{resumeOpen}}" hint-placeholder-val="{{false}}">
+      <div class="doc-scrim" onClick="{{closeResume}}" style="position: fixed; inset: 0; z-index: 40; background: rgb(11 11 12/.32); display: grid; place-items: center; padding: 24px">
+        <div class="doc-sheet" role="dialog" aria-modal="true" aria-label="Priya_Raman_Resume.pdf" onClick="{{stop}}" style="width: min(560px, 100%); max-height: calc(100vh - 48px); box-sizing: border-box; display: flex; flex-direction: column; gap: 14px; background: #ffffff; border-radius: 24px; padding: 18px 18px 18px; box-shadow: 0 30px 80px rgb(0 0 0/.25); font-family: Manrope, sans-serif">
+          <div style="display: flex; align-items: center; gap: 12px">
+            <div style="flex: 1; min-width: 0">
+              <div style="font: 600 17px 'Inter Tight', sans-serif; letter-spacing: -0.01em; color: #111111; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Priya_Raman_Resume.pdf</div>
+              <div style="margin-top: 2px; font: 500 13px Manrope, sans-serif; color: #6b6b73">Drive · 1 page · 35 KB</div>
+            </div>
+            <button class="press rb" type="button" aria-label="Close preview" onClick="{{closeResume}}" style="width: 34px; height: 34px; flex: none"><svg fill="none" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9991 19L5 5.00098" stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8"></path><path d="M19 5L5.00092 18.999" stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8"></path></svg></button>
+          </div>
+          <div style="flex: 1; min-height: 0; overflow: auto; border-radius: 16px; background: #f4f4f5; padding: 16px">
+            <img src="./samples/resume-page.jpg" alt="Resume preview" style="display: block; width: 100%; height: auto; border-radius: 4px; box-shadow: 0 1px 2px rgb(0 0 0/.06), 0 8px 24px rgb(0 0 0/.08)">
+          </div>
+          <div style="display: flex; justify-content: flex-end">
+            <button class="press" type="button" onClick="{{uploadResume}}" style="height: 46px; padding: 0 26px; border: 0; border-radius: 999px; background: linear-gradient(180deg,#58adff 0%,#2b8cf7 100%); color: #ffffff; font: 600 15px 'Inter Tight', sans-serif; cursor: pointer; box-shadow: 0 6px 14px rgb(43 140 247/.25)">Upload</button>
+          </div>
+        </div>
+      </div>
+    </sc-if>
 
     <div class="sticky-fill" style="position: sticky; bottom: 24px; margin-top: auto; display: flex; justify-content: flex-end; padding: 0 24px 24px; pointer-events: none">
       <div style="pointer-events: auto">
@@ -180,7 +226,7 @@ input::placeholder,textarea::placeholder{color:#8a8a92}
             </div>
             <span style="font: 600 30px/1.1 'Inter Tight', sans-serif; letter-spacing: -0.03em; color: #111111">Fill 11 boxes</span>
             <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
-              <div style="display: flex; flex-wrap: wrap; gap: 6px; max-width: 220px"><span style="display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px 0 9px; border-radius: 10px; background: #e9f8ef; color: #0f8a46; font: 600 14px 'Inter Tight', sans-serif; white-space: nowrap"><svg fill="none" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22C17.5228 22 22 17.5228 22 12Z" stroke="#0f8a46" stroke-width="2"></path><path d="M8 12.5L10.5 15L16 9" stroke="#0f8a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>6 sure</span><span style="display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px 0 9px; border-radius: 10px; background: #fff1e3; color: #e46b0e; font: 600 14px 'Inter Tight', sans-serif; white-space: nowrap"><svg fill="none" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12C2.5 7.52166 2.5 5.28249 3.89124 3.89124C5.28249 2.5 7.52166 2.5 12 2.5C16.4783 2.5 18.7175 2.5 20.1088 3.89124C21.5 5.28249 21.5 7.52166 21.5 12C21.5 16.4783 21.5 18.7175 20.1088 20.1088C18.7175 21.5 16.4783 21.5 12 21.5C7.52166 21.5 5.28249 21.5 3.89124 20.1088C2.5 18.7175 2.5 16.4783 2.5 12Z" stroke="#e46b0e" stroke-linejoin="round" stroke-width="2"></path><path d="M12.0078 10.5082C11.1794 10.5082 10.5078 11.1798 10.5078 12.0082C10.5078 12.8366 11.1794 13.5082 12.0078 13.5082C12.8362 13.5082 13.5078 12.8366 13.5078 12.0082C13.5078 11.1798 12.8362 10.5082 12.0078 10.5082ZM12.0078 10.5082V6.99902M15.0147 15.0198L13.0661 13.0712" stroke="#e46b0e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>5 to check</span><span style="display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px 0 9px; border-radius: 10px; background: #eaf2ff; color: #2f6fe0; font: 600 14px 'Inter Tight', sans-serif; white-space: nowrap"><svg fill="none" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21.0001C19.713 17.269 16.7289 14.3151 12.995 14.0662L12 13.9999C11.6446 14.0096 11.3134 14.0225 11.0008 14.0378C7.3 14.2192 4.28417 17.3057 4 21.0001" stroke="#2f6fe0" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><circle cx="12" cy="6.99988" r="4" stroke="#2f6fe0" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></circle></svg>2 need you</span></div>
+              <div style="display: flex; flex-wrap: wrap; gap: 6px; max-width: 220px"><span style="display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px 0 9px; border-radius: 10px; background: #e9f8ef; color: #0f8a46; font: 600 14px 'Inter Tight', sans-serif; white-space: nowrap"><svg fill="none" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22C17.5228 22 22 17.5228 22 12Z" stroke="#0f8a46" stroke-width="2"></path><path d="M8 12.5L10.5 15L16 9" stroke="#0f8a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>6 sure</span><span style="display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px 0 9px; border-radius: 10px; background: #fff1e3; color: #e46b0e; font: 600 14px 'Inter Tight', sans-serif; white-space: nowrap"><svg fill="none" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12C2.5 7.52166 2.5 5.28249 3.89124 3.89124C5.28249 2.5 7.52166 2.5 12 2.5C16.4783 2.5 18.7175 2.5 20.1088 3.89124C21.5 5.28249 21.5 7.52166 21.5 12C21.5 16.4783 21.5 18.7175 20.1088 20.1088C18.7175 21.5 16.4783 21.5 12 21.5C7.52166 21.5 5.28249 21.5 3.89124 20.1088C2.5 18.7175 2.5 16.4783 2.5 12Z" stroke="#e46b0e" stroke-linejoin="round" stroke-width="2"></path><path d="M12.0078 10.5082C11.1794 10.5082 10.5078 11.1798 10.5078 12.0082C10.5078 12.8366 11.1794 13.5082 12.0078 13.5082C12.8362 13.5082 13.5078 12.8366 13.5078 12.0082C13.5078 11.1798 12.8362 10.5082 12.0078 10.5082ZM12.0078 10.5082V6.99902M15.0147 15.0198L13.0661 13.0712" stroke="#e46b0e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>5 to check</span><sc-if value="{{needShow}}" hint-placeholder-val="{{true}}"><span style="display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px 0 9px; border-radius: 10px; background: #eaf2ff; color: #2f6fe0; font: 600 14px 'Inter Tight', sans-serif; white-space: nowrap"><svg fill="none" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21.0001C19.713 17.269 16.7289 14.3151 12.995 14.0662L12 13.9999C11.6446 14.0096 11.3134 14.0225 11.0008 14.0378C7.3 14.2192 4.28417 17.3057 4 21.0001" stroke="#2f6fe0" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><circle cx="12" cy="6.99988" r="4" stroke="#2f6fe0" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></circle></svg>{{needN}} need you</span></sc-if></div>
               <div style="display: flex; gap: 8px; flex: none; align-self: flex-end">
                 <button class="press" onClick="{{review}}" style="height: 48px; padding: 0 20px; border: 0; border-radius: 999px; background: #f4f4f4; color: #111111; font: 600 15px 'Inter Tight', sans-serif; cursor: pointer">Review</button>
                 <button class="press" onClick="{{fillAll}}" style="height: 48px; padding: 0 26px; border: 0; border-radius: 999px; background: linear-gradient(180deg,#58adff 0%,#2b8cf7 100%); color: #ffffff; font: 600 15px 'Inter Tight', sans-serif; cursor: pointer; box-shadow: 0 6px 14px rgb(43 140 247/.25)">Fill all</button>
@@ -214,7 +260,7 @@ input::placeholder,textarea::placeholder{color:#8a8a92}
             </div>
             <span style="font: 600 30px/1.1 'Inter Tight', sans-serif; letter-spacing: -0.03em; color: #111111">{{doneTitle}}</span>
             <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
-              <div style="display: flex; flex-wrap: wrap; gap: 6px; max-width: 220px"><span style="display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px 0 9px; border-radius: 10px; background: #fff1e3; color: #e46b0e; font: 600 14px 'Inter Tight', sans-serif; white-space: nowrap"><svg fill="none" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12C2.5 7.52166 2.5 5.28249 3.89124 3.89124C5.28249 2.5 7.52166 2.5 12 2.5C16.4783 2.5 18.7175 2.5 20.1088 3.89124C21.5 5.28249 21.5 7.52166 21.5 12C21.5 16.4783 21.5 18.7175 20.1088 20.1088C18.7175 21.5 16.4783 21.5 12 21.5C7.52166 21.5 5.28249 21.5 3.89124 20.1088C2.5 18.7175 2.5 16.4783 2.5 12Z" stroke="#e46b0e" stroke-linejoin="round" stroke-width="2"></path><path d="M12.0078 10.5082C11.1794 10.5082 10.5078 11.1798 10.5078 12.0082C10.5078 12.8366 11.1794 13.5082 12.0078 13.5082C12.8362 13.5082 13.5078 12.8366 13.5078 12.0082C13.5078 11.1798 12.8362 10.5082 12.0078 10.5082ZM12.0078 10.5082V6.99902M15.0147 15.0198L13.0661 13.0712" stroke="#e46b0e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>{{checkN}} to check</span><span style="display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px 0 9px; border-radius: 10px; background: #eaf2ff; color: #2f6fe0; font: 600 14px 'Inter Tight', sans-serif; white-space: nowrap"><svg fill="none" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21.0001C19.713 17.269 16.7289 14.3151 12.995 14.0662L12 13.9999C11.6446 14.0096 11.3134 14.0225 11.0008 14.0378C7.3 14.2192 4.28417 17.3057 4 21.0001" stroke="#2f6fe0" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><circle cx="12" cy="6.99988" r="4" stroke="#2f6fe0" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></circle></svg>2 need you</span></div>
+              <div style="display: flex; flex-wrap: wrap; gap: 6px; max-width: 220px"><span style="display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px 0 9px; border-radius: 10px; background: #fff1e3; color: #e46b0e; font: 600 14px 'Inter Tight', sans-serif; white-space: nowrap"><svg fill="none" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12C2.5 7.52166 2.5 5.28249 3.89124 3.89124C5.28249 2.5 7.52166 2.5 12 2.5C16.4783 2.5 18.7175 2.5 20.1088 3.89124C21.5 5.28249 21.5 7.52166 21.5 12C21.5 16.4783 21.5 18.7175 20.1088 20.1088C18.7175 21.5 16.4783 21.5 12 21.5C7.52166 21.5 5.28249 21.5 3.89124 20.1088C2.5 18.7175 2.5 16.4783 2.5 12Z" stroke="#e46b0e" stroke-linejoin="round" stroke-width="2"></path><path d="M12.0078 10.5082C11.1794 10.5082 10.5078 11.1798 10.5078 12.0082C10.5078 12.8366 11.1794 13.5082 12.0078 13.5082C12.8362 13.5082 13.5078 12.8366 13.5078 12.0082C13.5078 11.1798 12.8362 10.5082 12.0078 10.5082ZM12.0078 10.5082V6.99902M15.0147 15.0198L13.0661 13.0712" stroke="#e46b0e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>{{checkN}} to check</span><sc-if value="{{needShow}}" hint-placeholder-val="{{true}}"><span style="display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px 0 9px; border-radius: 10px; background: #eaf2ff; color: #2f6fe0; font: 600 14px 'Inter Tight', sans-serif; white-space: nowrap"><svg fill="none" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21.0001C19.713 17.269 16.7289 14.3151 12.995 14.0662L12 13.9999C11.6446 14.0096 11.3134 14.0225 11.0008 14.0378C7.3 14.2192 4.28417 17.3057 4 21.0001" stroke="#2f6fe0" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><circle cx="12" cy="6.99988" r="4" stroke="#2f6fe0" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></circle></svg>{{needN}} need you</span></sc-if></div>
               <div style="display: flex; gap: 8px; flex: none; align-self: flex-end">
                 <button class="press" onClick="{{reset}}" style="height: 48px; padding: 0 20px; border: 0; border-radius: 999px; background: #f4f4f4; color: #111111; font: 600 15px 'Inter Tight', sans-serif; cursor: pointer">Undo</button>
                 <button class="press" onClick="{{review}}" style="height: 48px; padding: 0 26px; border: 0; border-radius: 999px; background: linear-gradient(180deg,#58adff 0%,#2b8cf7 100%); color: #ffffff; font: 600 15px 'Inter Tight', sans-serif; cursor: pointer; box-shadow: 0 6px 14px rgb(43 140 247/.25)">Review</button>
@@ -237,6 +283,7 @@ class Component extends DCLogic {
     this.employerShort = this.application === 'orbit' ? 'Orbit' : 'Lumen';
     this.state = this.fresh();
     this.timers = [];
+    this.onKey = (e) => this.onKeyDown(e);
   }
   base() {
     return [
@@ -269,15 +316,46 @@ class Component extends DCLogic {
     });
     return {
       mode: 'intro', cards: false, open: null, f, changing: null, changeText: '', rewriting: null,
-      toast: '', preview: null, pendingYears: null, learnStatus: ''
+      toast: '', preview: null, pendingYears: null, learnStatus: '',
+      resume: 'found', resumeFile: null, confirmed: false
     };
   }
   componentDidMount() {
     this.mq = window.matchMedia('(prefers-reduced-motion: reduce)');
     // Signed in: the open-ended answer is drafted by the suggest function instead of the sample text.
+    document.addEventListener('keydown', this.onKey);
     this.offAuth = window.FillAuth && window.FillAuth.onChange((u) => { if (u && !this.drafted) { this.drafted = true; this.draftWhy(); } });
   }
-  componentWillUnmount() { this.timers.forEach(clearTimeout); this.offAuth && this.offAuth(); }
+  componentWillUnmount() { this.timers.forEach(clearTimeout); this.offAuth && this.offAuth(); document.removeEventListener('keydown', this.onKey); }
+  onKeyDown(e) { if (e.key === 'Escape' && this.state.resume === 'preview') this.setState({ resume: 'found' }); }
+  setResumeFile(file) {
+    const input = document.getElementById('resume');
+    if (input && file && window.DataTransfer) {
+      const dt = new DataTransfer();
+      dt.items.add(file);
+      input.files = dt.files;
+    }
+  }
+  uploadResume() {
+    // Puts the found Drive file into the form's own file input, as if the user had chosen it.
+    fetch('./samples/Priya_Raman_Resume.pdf')
+      .then((r) => r.blob())
+      .then((blob) => {
+        const file = new File([blob], 'Priya_Raman_Resume.pdf', { type: 'application/pdf' });
+        this.setResumeFile(file);
+        this.setState({ resume: 'attached', resumeFile: { name: file.name, size: file.size } });
+      })
+      .catch(() => this.setState({ resume: 'found' }));
+  }
+  removeResume() {
+    const input = document.getElementById('resume');
+    if (input) input.value = '';
+    this.setState({ resume: 'found', resumeFile: null });
+  }
+  onResumeFile(e) {
+    const file = e.target.files && e.target.files[0];
+    if (file) this.setState({ resume: 'attached', resumeFile: { name: file.name, size: file.size } });
+  }
   profileFor(edits) {
     const p = { employer: this.employer };
     const map = {};
@@ -485,11 +563,28 @@ class Component extends DCLogic {
       prev: () => this.step(-1),
       next: () => this.step(1),
       doneTitle: s.toast || '11 filled', checkN,
+      needN: (s.resume === 'attached' ? 0 : 1) + (s.confirmed ? 0 : 1),
+      needShow: s.resume !== 'attached' || !s.confirmed,
+      resumeEmpty: s.resume !== 'attached',
+      resumeAttached: s.resume === 'attached',
+      resumeFound: s.resume !== 'attached',
+      resumeOpen: s.resume === 'preview',
+      resumeName: s.resumeFile ? s.resumeFile.name : '',
+      resumeSize: s.resumeFile ? Math.max(1, Math.round(s.resumeFile.size / 1024)) + ' KB' : '',
+      resumeBorder: s.mode === 'done' && s.resume !== 'attached' ? '#2f7df6' : '#d4d4d8',
+      confirmBorder: s.mode === 'done' && !s.confirmed ? '#2f7df6' : '#d4d4d8',
+      confirmed: s.confirmed,
+      toggleConfirm: (e) => this.setState({ confirmed: e.target.checked }),
+      openResume: () => this.setState({ resume: 'preview' }),
+      closeResume: () => this.setState({ resume: 'found' }),
+      stop: (e) => e.stopPropagation(),
+      uploadResume: () => this.uploadResume(),
+      removeResume: () => this.removeResume(),
+      onResumeFile: (e) => this.onResumeFile(e),
       hideCards: !s.cards,
-      leftBorder: s.mode === 'done' ? '#f59e0b' : '#d4d4d8',
       review: () => { const ids = base.map((b) => b.id); const first = ids.find((x) => !s.f[x].filled) || ids.find((x) => base.find((b) => b.id === x).kind === 'pred') || ids[0]; this.setState({ cards: true, open: first, mode: s.mode === 'done' ? 'done' : 'review' }); },
       fillAll: () => this.fillAll(),
-      reset: () => { this.timers.forEach(clearTimeout); this.timers = []; this.setState(this.fresh()); }
+      reset: () => { this.timers.forEach(clearTimeout); this.timers = []; const input = document.getElementById('resume'); if (input) input.value = ''; this.setState(this.fresh()); }
     };
   }
 }

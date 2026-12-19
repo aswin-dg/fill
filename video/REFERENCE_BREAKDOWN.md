@@ -81,27 +81,7 @@ What to keep from Astra:
 - The cue sheet idea.
 - The Flow footage as bookends.
 
-## 3. The new film (Fill in the reference's grammar)
+## 3. The new film
 
-60 s, one continuous shot apart from the footage bookends, which dissolve through blur into the
-ground and back. Each chapter is **title → morph → panel → action → fold**. Panels are the real Fill
-components, isolated and centred at **1.5×** their CSS size, so body text is at least 22 px at 1080p.
-
-| t (s) | Chapter title | Panel and action | Voice |
-|---|---|---|---|
-| 0–3.2 | none | C1 face clip, slow push-in, warm. At 2.6 it blurs and brightens into the white ground. | V1 |
-| 3.2–10 | "Fill already knows you." | Email field and answer card: `priya.raman.dev@gmail.com`, source "Google account". The cursor glides in, hovers Fill (hand), clicks. The value drops into the field and a green underline draws. | V2 |
-| 10–17 | "Amber means check." | Years of experience card, value "1", amber dot, "Resume, Drive". The cursor hovers it, then moves to Change. | V3 |
-| 17–25 | "Just say it." | The Change box opens from the button. "I'm a fresher" is typed fast, with "fresher" slowed. The cursor presses send, and the value rolls 1 → 0. | V4 |
-| 25–33 | "It fixes the rest." | The panel grows into three fields: Years 0, Current role, Why join. "Updated" tags pop one by one, 150 ms apart. The suggestions stay grey because they're not filled. | V5 |
-| 33–38 | "Save it once." | The Remember prompt. The cursor clicks Save to Profile and a "Learned" chip springs in. The step pill ticks. | V6 |
-| 38–45 | "Next form. Already known." | The Orbit form header, "Engineering Associate". The answer card shows "0" with the "Learned" source. | V7 |
-| 45–53 | "You press Submit." | "Fill 11 boxes", then Fill all; the progress counts 0 → 11. The done panel: "Not submitted · 11 filled · 5 to check · 2 need you". The cursor presses Submit application herself. **Climax:** a soft, weighty press with a low thump. | V8 |
-| 53–56 | none | Dissolve through white blur into C11: she closes the lid. | — |
-| 56–60 | "Forms that already know you." | The Fill mark and wordmark type in, then `fill.aswinxenon-29.workers.dev` types under it. Hold 2 s. | V9 |
-
-Step pills, top right of every panel: **Source → Check → Say → Learn → Submit**, ticking one per
-chapter.
-
-The documents chapter (PAN and Aadhaar reading) is optional. Put it in only if the film stays under
-65 s. It goes after the first chapter, with the title "Or bring your documents.".
+The story is in `video/STORY.md`: one person, one form, from start to end. It replaces the earlier
+chapter table here, which jumped to a second company and a separate documents page.

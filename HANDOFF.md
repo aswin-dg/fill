@@ -161,3 +161,4 @@ Compare answers within the current application, including a suggestion under rev
 - Latest master replaces the 72 s draft. 68 s, 1080p30, −15.8 LUFS, full browser viewport, faster cursor and 10 VO cues including documents at 6.4 s. Sampled encoded frames checked. Run video/full_take.py, film.py and mix.py from video/. Owner still needs to listen and record VO. Local main only.
 
 - 2026-12-19: Astra cut v1 reviewed against the reference film (local ~/Downloads/proxy.whatships.com-2.mp4, not committed). Breakdown and gaps in `video/REFERENCE_BREAKDOWN.md`; round-2 prompt `video/ASTRA_PROMPT_V2.md`; ElevenLabs settings and script `video/voiceover/ELEVENLABS.md`.
+- 2026-12-19: Story fixed to one person, one form (`video/STORY.md`). Fill.dc.html now has a found Drive resume card under Resume (PDF) with Review → preview sheet → Upload into the real file input; live "need you" count. Sample resume in `app/samples/`. Not yet deployed to workers.dev.

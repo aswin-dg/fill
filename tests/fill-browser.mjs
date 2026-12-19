@@ -73,7 +73,7 @@ async function currentField() {
   return run("document.querySelector('.card')?.parentElement.querySelector('.inp')?.id");
 }
 async function reviewExperience() {
-  await clickText('Review');
+  await clickText('Review', '.sticky-fill');
   await wait("!!document.querySelector('.card')");
   for (let i = 0; i < 11; i++) {
     const before = await currentField();
@@ -132,7 +132,7 @@ try {
   await cdp('Storage.clearDataForOrigin', {origin: base, storageTypes: 'local_storage'});
 
   await page('Fill.dc.html', '#exp');
-  await clickText('Review');
+  await clickText('Review', '.sticky-fill');
   await wait("!!document.querySelector('.card')");
   await pointerClick('#exp');
   await wait("document.querySelector('.card')?.parentElement.querySelector('.inp')?.id === 'exp'");
@@ -286,6 +286,25 @@ try {
   await clickText('Remove', '.experience-learned');
   await status('Experience removed');
   console.log('PASS learning switch across navigation, normal animation timing, decimal correction and failed Profile edits/removals');
+
+  await page('Fill.dc.html', '.found-doc');
+  const need = () => run(`[...document.querySelectorAll('span')].filter(s => /need you$/.test(s.textContent.trim())).map(s => s.textContent.trim()).join('|')`);
+  assert.equal(await need(), '2 need you');
+  await clickText('Review', '.found-doc');
+  await wait(`!!document.querySelector('.doc-sheet img[alt="Resume preview"]')`);
+  await clickText('Upload', '.doc-sheet');
+  await wait(`document.getElementById('resume').files.length === 1 && !document.querySelector('.doc-sheet')`);
+  assert.deepEqual(await run(`(() => { const f = document.getElementById('resume').files[0]; return [f.name, f.type, f.size > 1000]; })()`), ['Priya_Raman_Resume.pdf', 'application/pdf', true]);
+  assert.equal(await need(), '1 need you');
+  await run(`document.getElementById('confirm').click()`);
+  await wait(`!document.body.innerText.includes('need you')`);
+  await run(`document.querySelector('[aria-label="Remove resume"]').click()`);
+  await wait(`document.getElementById('resume').files.length === 0 && !!document.querySelector('.found-doc')`);
+  await clickText('Review', '.found-doc');
+  await wait(`!!document.querySelector('.doc-sheet')`);
+  await run(`document.dispatchEvent(new KeyboardEvent('keydown', {key: 'Escape'}))`);
+  await wait(`!document.querySelector('.doc-sheet') && document.getElementById('resume').files.length === 0`);
+  console.log('PASS found Drive resume previews, uploads into the resume input, updates the count, and can be removed');
   assert.deepEqual(errors, []);
 } finally {
   ws.close();
