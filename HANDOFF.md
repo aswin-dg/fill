@@ -15,7 +15,7 @@ Submission build in progress. Repo layout: `app/` web prototype (live demo), `ex
 - Google OAuth: Cloud project `fill-518208`, consent screen External (testing), web client created with redirect `https://nuwvyzrndtzwghzlaqwf.supabase.co/auth/v1/callback` (must change to `https://wawbhgynujxjtvynsrjk.supabase.co/auth/v1/callback`). The owner pastes the client ID and secret into Supabase and sets the URL config; then test sign-in end to end.
 - Flow project "Fill demo video" (id dea850f0-44b4-4361-a110-8610b70a6431). Reference still R0-a, keyframes K1/K2/K8/K11 in `video/flow/stills/`; clips C1, C2, C8, C11-lid at 1080p in `video/flow/clips/` (50 credits spent; 552 left). Log: `video/flow/prompts.md`.
 - Shot 11: the hands-only keyframe failed Flow's audio filter twice; a new keyframe with her in frame (K11b) worked.
-- Next: ElevenLabs voice lines (owner's account), then the Astra 6.3 edit per PRODUCTION_PLAN.md. In parallel the owner sets up Google OAuth (steps in the closing message of 2026-12-19).
+- Next: the edit in Astra 6.3 using [video/ASTRA_PROMPT.md](video/ASTRA_PROMPT.md) (all skills, repos, models, assets and the VO script). Voiceover is recorded last in ElevenLabs. In parallel the owner sets up Google OAuth (steps in the closing message of 2026-12-19).
 
 ## Earlier history (Codex)
 
