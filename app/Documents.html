@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fill · Documents</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f6f8;color:#161619;font:17px/1.4 system-ui,sans-serif}
+main{max-width:1180px;margin:auto;padding:16px 32px}
+header,nav,.row,.actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{justify-content:space-between;margin-bottom:14px}
+strong{font-size:26px;letter-spacing:-1px}
+a{color:#1859ac;text-decoration:none}
+h1{font-size:38px;letter-spacing:-1.6px;line-height:1.15;margin:0 0 10px}
+p,small{color:#62626d;margin:0 0 20px}
+.grid{display:grid;grid-template-columns:36% 1fr;gap:20px}
+section{background:white;border:1px solid #e6e6eb;padding:20px;border-radius:24px}
+h2{font-size:23px;letter-spacing:-.7px;margin:0 0 18px}
+button,.upload{font:600 16px system-ui;color:#25252a;background:#eeeef2;border:0;border-radius:26px;padding:12px 19px;cursor:pointer}
+.primary,.upload{background:#176de0;color:white}
+button:disabled{opacity:.48;cursor:default}
+button:active,.upload:active{transform:scale(.96)}
+.upload{display:inline-block;position:relative;overflow:hidden}
+input[type=file]{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
+.upload:focus-within{outline:3px solid #a6cbff}
+.row{padding:14px 0;border-bottom:1px solid #eee;justify-content:space-between}
+.row span{font-weight:600;overflow-wrap:anywhere}
+small{font-size:15px;margin:0}
+nav{margin-bottom:12px;gap:6px}
+nav button{padding:10px 14px}
+nav .active{background:#e7f1ff;color:#1758b0}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px;margin:12px 0 14px}
+.fields label{font-weight:600;font-size:16px}
+.fields input{display:block;width:100%;font:500 18px system-ui;padding:12px 10px;margin:6px 0;border:1px solid #cccdd4;border-radius:10px}
+.fields input.filled{border-color:#30a668;animation:enter .32s ease-out}
+@keyframes enter{from{background:#d6f4e3;transform:translateY(3px)}}
+.fields small{font-weight:400;color:#246448}
+#status{margin-top:14px;font-size:15px}
+#files{margin:10px 0 18px}
+@media(max-width:860px){.grid,.fields{grid-template-columns:1fr}main{padding:18px}}
+</style>
+<main>
+<header><strong>Fill</strong><a href="Fill.dc.html">Job application →</a></header>
+<h1>Bring your own documents</h1>
+<p>Choose text PDFs. Fill reads them in this tab. Only the last four characters of ID numbers are shown.</p>
+<div class="grid">
+<section><h2>Documents</h2>
+<label class="upload">Choose PDFs<input type="file" accept=".pdf" multiple></label>
+<div id="files"></div><button id="clear">Clear documents</button><div id="status" role="status"></div>
+</section>
+<section>
+<nav></nav><h2 id="title"></h2><div class="fields"></div>
+<div class="actions"><button class="primary" id="fill" disabled>Fill form</button><small id="result" role="status"></small></div>
+</section></div>
+</main>
+<script type="module" src="documents.js"></script>
+</html>
