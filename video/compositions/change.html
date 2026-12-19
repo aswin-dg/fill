@@ -1,0 +1,34 @@
+<template>
+<style>
+@font-face{font-family:'Inter Tight';font-weight:600;src:url('assets/fonts/InterTight-600-latin.woff2') format('woff2')}
+@font-face{font-family:'Inter Tight';font-weight:700;src:url('assets/fonts/InterTight-700-latin.woff2') format('woff2')}
+@font-face{font-family:'Manrope';font-weight:500;src:url('assets/fonts/Manrope-500-latin.woff2') format('woff2')}
+@font-face{font-family:'Manrope';font-weight:600;src:url('assets/fonts/Manrope-600-latin.woff2') format('woff2')}
+#root{position:absolute;inset:0;background:#ededef;font-family:'Manrope';color:#111;overflow:hidden}
+.win{position:absolute;left:80px;top:80px;width:1140px;height:920px;border-radius:24px;background:#fff;overflow:hidden;box-shadow:0 2px 6px rgba(0,0,0,.04),0 24px 60px rgba(0,0,0,.07)}
+.cam{position:absolute;left:0;top:0;width:1280px;height:1400px;transform-origin:0 0}
+.cam img{position:absolute;left:0;top:0;width:1280px}
+.cur{position:absolute;left:0;top:0;width:30px;height:36px;transform-origin:0 0}
+.cap{position:absolute;left:1300px;width:540px;top:420px;opacity:0}
+.cap h2{font-family:'Inter Tight';font-weight:600;font-size:68px;line-height:1.05;letter-spacing:-0.02em;margin:0}
+.cap p{font-family:'Manrope';font-weight:500;font-size:30px;line-height:1.35;color:#6b6b73;margin:22px 0 0}
+</style>
+<div id="root" data-composition-id="change" data-width="1920" data-height="1080">
+<div class="win"><div id="change-cam" class="cam"><img id="change-i0" src="assets/shots/05-card-exp.png" style="opacity:1" alt=""><img id="change-i1" src="assets/shots/06-change.png" style="opacity:0" alt=""><img id="change-i2" src="assets/shots/07-preview.png" style="opacity:0" alt=""><div id="change-cur" class="cur"><svg viewBox="0 0 30 36"><path d="M2 2 L2 29 L9 22.5 L14 33.5 L19 31.3 L14.2 20.6 L24 20.6 Z" fill="#111" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg></div></div></div><div id="change-c0" class="cap"><h2>Correct it in plain words.</h2><p>“I’m a fresher.”</p></div><div id="change-c1" class="cap"><h2>The answer is rewritten.</h2><p>Nothing is filled until you say so.</p></div>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+tl.set("#change-cam",{x:-510.20000000000005,y:-1223.0000000000002,scale:2.2},0);
+tl.set("#change-cur",{x:700,y:900},0);
+tl.to("#change-cur",{x:538,y:772,duration:0.6,ease:"power2.inOut"},0.3);
+tl.to("#change-cur",{scale:0.86,duration:0.07,yoyo:true,repeat:1,ease:"power1.inOut"},1);
+tl.to("#change-i1",{opacity:1,duration:0.2,ease:"none"},1.1);
+tl.fromTo("#change-c0",{opacity:0,y:18},{opacity:1,y:0,duration:0.35,ease:"power4.out"},1.3);tl.to("#change-c0",{opacity:0,duration:0.25,ease:"power2.in"},3.9);
+tl.to("#change-cur",{x:620,y:772,duration:0.6,ease:"power2.inOut"},3);
+tl.to("#change-cur",{scale:0.86,duration:0.07,yoyo:true,repeat:1,ease:"power1.inOut"},3.6);
+tl.to("#change-i2",{opacity:1,duration:0.2,ease:"none"},3.7);
+tl.fromTo("#change-c1",{opacity:0,y:18},{opacity:1,y:0,duration:0.35,ease:"power4.out"},4.2);tl.to("#change-c1",{opacity:0,duration:0.25,ease:"power2.in"},7.75);
+tl.set({}, {}, 8);
+window.__timelines["change"] = tl;
+</script>
+</template>

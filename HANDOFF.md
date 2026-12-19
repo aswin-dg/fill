@@ -11,7 +11,9 @@ Submission build in progress. Repo layout: `app/` web prototype (live demo), `ex
 - Repo: https://github.com/aswin-dg/fill (public, main).
 - Submission text: [docs/SUBMISSION.md](docs/SUBMISSION.md) (title, track, links, description).
 - Demo video: HyperFrames. Three storylines are in [video/STORYLINES.md](video/STORYLINES.md); waiting for the owner to pick one (A recommended). Build nothing until it's picked. After that: capture the live screens, write `video/SPEC.md`, build, check, review, preview, then render `video/renders/fill-demo.mp4`. The owner uploads it to YouTube.
-- Next concrete action: storyline pick, then the video. In parallel the owner sets up Google OAuth (steps in the closing message of 2026-12-19).
+- Storyline A picked. The owner wants the final video made in Astra 6.3 with Google Flow (Veo/Nano Banana) and ElevenLabs: the plan is [video/PRODUCTION_PLAN.md](video/PRODUCTION_PLAN.md). Real UI screenshots are in `video/assets/shots/` (made by `video/capture.mjs` against a local server). A HyperFrames fallback cut of the UI shots builds from `video/build.mjs` (check passes; not reviewed or rendered).
+- Google OAuth: Cloud project `fill-518208`, consent screen External (testing), web client created with redirect `https://nuwvyzrndtzwghzlaqwf.supabase.co/auth/v1/callback`. The owner pastes the client ID and secret into Supabase and sets the URL config; then test sign-in end to end.
+- Next concrete action: Flow character and keyframe stills (needs the owner's OK to spend Flow credits). In parallel the owner sets up Google OAuth (steps in the closing message of 2026-12-19).
 
 ## Earlier history (Codex)
 
