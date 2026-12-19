@@ -1,33 +1,23 @@
-# Fill • Third application tonight
+# Fill • full browser cut
 
-The 72-second edit uses the web prototype in this repository. Chrome runs in an isolated context with the bundled fonts, local scripts and no external requests. The app supplies the answers, transitions, timings and labels. The editor crops the browser output and adds camera movement, the arrow, typography and sound. Static moments hold a frame from the same performance.
+This 68-second edit uses complete 1280 × 720 browser viewports recorded at 1.5× in isolated Chrome. The cursor follows measured control positions in the running app. The recording steps the page timers and CSS animations during actions and holds frames between interactions. File selection is automated, so the OS file picker is offscreen.
 
-## Picture checks
+## Sources and limits
 
-| Time | Observation |
-|---|---|
-| 00:02 | Priya at her desk with the 11:40 PM location caption. |
-| 00:14 | Full name card shows Priya Raman and Google account. |
-| 00:23.4 and 00:26.4 | Input changes character by character. The app runs its rewrite animation. |
-| 00:29.5 | Experience reads zero. Current role and Why join have Updated badges and empty fields. |
-| 00:44 | The Orbit experience card reads zero with Learned as its source. |
-| 00:49.5 | The browser shows the staggered Fill all animation. |
-| 00:51 | Not submitted, 11 filled, 5 to check and 2 need you are visible. |
-| 00:55.8 | The cursor lands on Submit application. This is a staged click on the local prototype. No external submission was tested. |
-| 01:08 | Fill. Forms that already know you. The demo URL is visible. |
+Chrome generated four fictional sample text PDFs. The document page uses local PDF.js extraction and displays only the last four characters of an ID. The sample scholarship, onboarding and event forms draw directly from these files. The Lumen Labs and Orbit job sequence uses the existing prototype profile and learned fact. Its Submit click is staged locally. No live submission, production extension import, scanned-document OCR or general coverage of Indian document layouts has been verified.
 
-The initial close-ups at 31.9 and 35 seconds put the rightmost badge against the edge. The final framing moves both targets inward. Checks are sampled frames. The live extension, account integrations and YouTube playback were outside this verification.
+## Reproduce
 
-## Audio and reproduction
-
-The mix includes the supplied bed, effects and camera ambience. I could not listen to it. Check the key clicks and room tone by ear when adding the owner's voice. The nine windows in [the cue sheet](renders/vo-cues.md) already have music ducking. Measure the final mix again after recording.
-
-Run from video/ with Chrome, FFmpeg, Python, Playwright, OpenCV, NumPy, Pillow, fontTools and Brotli installed. The local environment was ~/.venvs/main. The browser frame cache and temporary picture are regenerated locally.
+From video/ with Chrome, FFmpeg, Python, Playwright, OpenCV, NumPy, Pillow, fontTools and Brotli installed, run the following. The original environment was ~/.venvs/main. The full_take script starts its own local server and writes disposable frames under renders/full/.
 
 ```sh
-python browser_take.py
+python full_take.py
 python film.py
 python mix.py
 ```
 
-Edit the timing and window crops in film.py before recapturing. The master is [fill-demo-no-vo.mp4](renders/fill-demo-no-vo.mp4).
+The new take replaces the previous crop-based browser_take workflow. See [voice cues](renders/vo-cues.md) for the new document line V1b and revised in/out points. Music ducking is baked in. I could not listen to the audio. Check the mix by ear when adding the owner's recording and remeasure loudness afterward.
+
+## Encoded frame review
+
+Checked the 11:40 PM opener at 1.7 s, scholarship at 9 s, onboarding at 11.5 s, event at 13.7 s, name card at 16 s, correction at 24.7 s, Updated at 29 s, the expanded draft at 32 s, Learned at 39.6 s, Not submitted at 48 s, Submit at 52.3 s and the end card at 66 s. The full viewport keeps controls in context. Small source labels are best viewed at 1080p. The measurement was −15.8 LUFS integrated with a −1.9 dB true peak. The master has 2,040 frames at 30 fps.
