@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Status below real fields</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&amp;family=Manrope:wght@400;500;600;700&amp;family=Roboto:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.press{transition:transform 100ms cubic-bezier(.23,1,.32,1)}.press:active{transform:scale(.97)}
+.f{position:relative}.f input,.f textarea{font:inherit;color:inherit;width:100%;box-sizing:border-box;outline:none}
+.bar{position:absolute;left:0;right:0;bottom:-6px;height:2px;border-radius:2px;transform-origin:0 50%;pointer-events:none}
+.bar.sure{background:#13734a}.bar.pred{background:#f59e0b}.dark .bar.sure{background:#3fbf7f}.dark .bar.pred{background:#f5b544}
+.bar::before,.bar::after{content:"";position:absolute;left:0;right:0;top:-1px;height:4px;border-radius:4px;background:linear-gradient(90deg,#2f7df6,#8b5cf6,#ec4899,#f59e0b);background-size:40% 100%;background-repeat:no-repeat;background-position:-60% 0;opacity:0}
+.bar::before{filter:blur(6px);top:-4px;height:10px}
+.tag{position:absolute;display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 9px 0 7px;border-radius:999px;background:#fff;box-shadow:0 0 0 1px #e7e7ea,0 1px 3px rgb(11 11 12/.08);font:600 11px Manrope,sans-serif;color:#8a5300;white-space:nowrap;pointer-events:none;z-index:2}
+.tag i{width:7px;height:7px;border-radius:999px;background:#f59e0b}.tag.sure{color:#13734a}.tag.sure i{background:#13734a}.tag.upd{color:#1d5fd1}.tag.upd i{background:#2f7df6}
+.tag span{color:#6b6b73;font-weight:500}.dark .tag{background:#1c2128;box-shadow:0 0 0 1px #3d444d;color:#f5b544}.dark .tag span{color:#9198a1}
+.runA .bar{animation:bA .9s cubic-bezier(.23,1,.32,1) calc(var(--d) + 250ms) both}.runB .bar{animation:bB .9s cubic-bezier(.23,1,.32,1) calc(var(--d) + 250ms) both}
+.runA .bar::before,.runA .bar::after{animation:wA 1.1s cubic-bezier(.4,0,.2,1) var(--d) both}.runB .bar::before,.runB .bar::after{animation:wB 1.1s cubic-bezier(.4,0,.2,1) var(--d) both}
+.runA .tag{animation:gA .4s cubic-bezier(.32,.72,0,1) calc(var(--d) + 650ms) both}.runB .tag{animation:gB .4s cubic-bezier(.32,.72,0,1) calc(var(--d) + 650ms) both}
+.runA .val{animation:vA 1s var(--d) both}.runB .val{animation:vB 1s var(--d) both}
+.idle .bar,.idle .tag,.idle .val{opacity:0}
+@keyframes bA{from{transform:scaleX(0)}}@keyframes bB{from{transform:scaleX(0)}}
+@keyframes wA{0%{opacity:1;background-position:-60% 0}80%{opacity:1}100%{opacity:0;background-position:160% 0}}@keyframes wB{0%{opacity:1;background-position:-60% 0}80%{opacity:1}100%{opacity:0;background-position:160% 0}}
+@keyframes gA{from{opacity:0;transform:translateY(-4px) scale(.96)}}@keyframes gB{from{opacity:0;transform:translateY(-4px) scale(.96)}}
+@keyframes vA{0%,30%{opacity:0}}@keyframes vB{0%,30%{opacity:0}}
+@media (prefers-reduced-motion: reduce){.bar,.bar::before,.bar::after,.tag,.val{animation:none!important}}
+.stack{box-shadow:0 1px 2px rgb(0 0 0/.04), 0 14px 34px rgb(0 0 0/.06)!important}
+.go{background:linear-gradient(180deg,#58adff 0%,#2b8cf7 100%);color:#fff}
+.rb{display:grid;place-items:center;border:0;border-radius:999px;background:#b5b5b8;color:#fff;cursor:pointer}
+</style>
+</helmet>
+<div class="{{runCls}}" style="width: 1280px; min-height: 1400px; box-sizing: border-box; background: #f2f2f2; font-family: Manrope, system-ui, sans-serif; color: #0b0b0c; font-size: 14px; padding: 40px; display: flex; flex-direction: column; gap: 24px">
+  <div style="display: flex; align-items: center; gap: 10px">
+    <h1 style="margin: 0; flex: 1; font-family: 'Inter Tight', sans-serif; font-weight: 600; font-size: 28px; letter-spacing: -0.025em">Status below real fields</h1>
+    <button class="press" onClick="{{clear}}" style="height: 40px; padding: 0 16px; border: 0; border-radius: 999px; background: #ffffff; font: 600 14px Manrope, sans-serif; cursor: pointer">Clear</button>
+    <button class="press" onClick="{{fill}}" style="height: 40px; padding: 0 18px; border: 0; border-radius: 999px; background: linear-gradient(180deg,#58adff 0%,#2b8cf7 100%); color: #ffffff; font: 600 14px Manrope, sans-serif; cursor: pointer">Fill all</button>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px">
+
+    <!-- 1 Plain HTML: tight gaps, tag on label row -->
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; justify-content: space-between"><h2 style="margin: 0; font: 600 14px 'Inter Tight', sans-serif">Plain HTML</h2><span style="font-size: 12px; color: #6b6b73">Tight gaps · tag on label row</span></div>
+      <div style="flex: 1; background: #ffffff; border-radius: 20px; padding: 22px; display: flex; flex-direction: column; gap: 14px; font-family: system-ui, sans-serif; color: #212529">
+        <div style="font-weight: 600; font-size: 18px">Scholarship application</div>
+        <div><div style="font-size: 13px; margin-bottom: 5px">Full name</div><div class="f"><input class="val" aria-label="Full name" value="Priya Raman" onChange="{{noop}}" style="height: 38px; border: 1px solid #ced4da; border-radius: 6px; padding: 0 12px; background: #fff"><span class="bar sure" style="--d: 0ms"></span></div></div>
+        <div><div style="font-size: 13px; margin-bottom: 5px">Class 12 marks (%)</div><div class="f"><input class="val" aria-label="Marks" value="92.4" onChange="{{noop}}" style="height: 38px; border: 1px solid #ced4da; border-radius: 6px; padding: 0 12px; background: #fff"><span class="bar sure" style="--d: 110ms"></span></div></div>
+        <div class="f"><div style="font-size: 13px; margin-bottom: 5px; height: 22px; display: flex; align-items: center">Category</div><span class="tag" style="--d: 220ms; right: 0; top: 0"><i></i>Check <span>· past form</span></span>
+          <div class="f"><div style="height: 38px; border: 1px solid #ced4da; border-radius: 6px; padding: 0 12px; background: #fff; display: flex; align-items: center; justify-content: space-between; box-sizing: border-box"><span class="val">General</span><svg fill="none" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9.00005C18 9.00005 13.5811 15 12 15C10.4188 15 6 9 6 9" stroke="#6c757d" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg></div><span class="bar pred" style="--d: 220ms"></span></div></div>
+        <label style="display: flex; align-items: center; gap: 8px; font-size: 13px; margin-top: 4px"><span style="width: 16px; height: 16px; border: 1px solid #adb5bd; border-radius: 4px; box-sizing: border-box"></span>I declare the above is true</label>
+      </div>
+    </div>
+
+    <!-- 2 Google Forms -->
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; justify-content: space-between"><h2 style="margin: 0; font: 600 14px 'Inter Tight', sans-serif">Google Forms</h2><span style="font-size: 12px; color: #6b6b73">Card padding · tag below</span></div>
+      <div style="flex: 1; background: #f0ebf8; border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 10px; font-family: Roboto, sans-serif; color: #202124">
+        <div style="background: #fff; border-radius: 8px; padding: 14px 18px 34px"><div style="font-size: 14px; margin-bottom: 8px">Your name</div><div class="f" style="width: 70%"><input class="val" aria-label="Your name" value="Priya Raman" onChange="{{noop}}" style="height: 32px; border: 0; border-bottom: 1px solid #dadce0; padding: 0 2px; background: transparent"><span class="bar sure" style="--d: 330ms"></span>
+          <span style="position: absolute; left: 0; top: calc(100% + 12px); display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 3px 0 9px; border-radius: 999px; background: #fff; box-shadow: 0 0 0 1px #e7e7ea, 0 6px 16px rgb(11 11 12/.1); font: 600 11px Manrope, sans-serif; color: #13734a; white-space: nowrap; z-index: 3"><i style="width: 7px; height: 7px; border-radius: 999px; background: #13734a"></i>Google account<span style="height: 18px; padding: 0 8px; border-radius: 999px; background: #f4f4f5; color: #0b0b0c; display: flex; align-items: center">Change</span></span>
+          <svg style="position: absolute; left: 124px; top: calc(100% + 26px); z-index: 4" width="14" height="18" viewBox="0 0 14 18" aria-hidden="true"><path d="M1 1v14l4-4 3 6 2-1-3-6h5z" fill="#0b0b0c" stroke="#ffffff" stroke-width="1"></path></svg>
+        </div></div>
+        <div style="background: #fff; border-radius: 8px; padding: 14px 18px; display: flex; flex-direction: column; gap: 4px">
+          <div style="font-size: 14px; margin-bottom: 4px">Track</div>
+          <div style="display: flex; align-items: center; gap: 12px; height: 34px; font-size: 14px"><span style="width: 18px; height: 18px; border-radius: 999px; border: 2px solid #673ab7; box-sizing: border-box; display: grid; place-items: center"><span class="val" style="width: 8px; height: 8px; border-radius: 999px; background: #673ab7"></span></span>Developer tools<span class="tag" style="--d: 440ms; position: relative"><i></i>Check <span>· past form</span></span></div>
+          <div style="display: flex; align-items: center; gap: 12px; height: 34px; font-size: 14px"><span style="width: 18px; height: 18px; border-radius: 999px; border: 2px solid #5f6368; box-sizing: border-box"></span>Fintech</div>
+        </div>
+        <div style="background: #fff; border-radius: 8px; padding: 14px 18px 42px"><div style="font-size: 14px; margin-bottom: 8px">T-shirt size</div><div class="f" style="width: 140px"><div style="height: 38px; border: 1px solid #dadce0; border-radius: 4px; padding: 0 10px; display: flex; align-items: center; justify-content: space-between; box-sizing: border-box"><span class="val">M</span><svg width="12" height="12" viewBox="0 0 24 24" fill="#5f6368" aria-hidden="true"><path d="M7 10l5 5 5-5z"></path></svg></div><span class="bar pred" style="--d: 550ms"></span><span class="tag" style="--d: 550ms; left: 0; top: calc(100% + 12px)"><i></i>Check <span>· Google Form, Oct</span></span></div></div>
+      </div>
+    </div>
+
+    <!-- 3 Tally -->
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; justify-content: space-between"><h2 style="margin: 0; font: 600 14px 'Inter Tight', sans-serif">Tally</h2><span style="font-size: 12px; color: #6b6b73">Roomy · tag below</span></div>
+      <div style="flex: 1; background: #ffffff; border-radius: 20px; padding: 26px 24px; display: flex; flex-direction: column; gap: 22px; color: #37352f">
+        <div style="font: 700 24px Manrope, sans-serif; letter-spacing: -0.02em">Orbit beta</div>
+        <div><div style="font-weight: 700; font-size: 14px; margin-bottom: 6px">Email</div><div class="f"><input class="val" aria-label="Email" value="priya.raman.dev@gmail.com" onChange="{{noop}}" style="height: 40px; border: 1px solid #e3e2e0; border-radius: 8px; padding: 0 12px; background: #fff"><span class="bar sure" style="--d: 660ms"></span></div></div>
+        <div style="padding-bottom: 24px"><div style="font-weight: 700; font-size: 14px; margin-bottom: 6px">How did you hear about us?</div><div class="f"><input class="val" aria-label="How did you hear" value="LinkedIn" onChange="{{noop}}" style="height: 40px; border: 1px solid #e3e2e0; border-radius: 8px; padding: 0 12px; background: #fff"><span class="bar pred" style="--d: 770ms"></span><span class="tag" style="--d: 770ms; left: 0; top: calc(100% + 12px)"><i></i>Check <span>· 2 past forms</span></span></div></div>
+        <div style="padding-bottom: 24px"><div style="font-weight: 700; font-size: 14px; margin-bottom: 6px">What will you build?</div><div class="f"><textarea class="val" aria-label="What will you build" onChange="{{noop}}" value="A CLI that turns Orbit events into GitHub issues." style="height: 72px; border: 1px solid #e3e2e0; border-radius: 8px; padding: 10px 12px; background: #fff; resize: none; line-height: 1.45"></textarea><span class="bar pred" style="--d: 880ms"></span><span class="tag" style="--d: 880ms; left: 0; top: calc(100% + 12px)"><i></i>Drafted <span>· resume, GitHub</span></span></div></div>
+      </div>
+    </div>
+
+    <!-- 4 Typeform -->
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; justify-content: space-between"><h2 style="margin: 0; font: 600 14px 'Inter Tight', sans-serif">Typeform</h2><span style="font-size: 12px; color: #6b6b73">One question · dark tag</span></div>
+      <div class="dark" style="flex: 1; min-height: 360px; background: #1f2a44; border-radius: 20px; padding: 40px 28px; display: flex; flex-direction: column; gap: 18px; color: #ffffff">
+        <div style="font-size: 13px; color: #a9b4cc">3 →</div>
+        <div style="font: 400 24px Georgia, serif; line-height: 1.25">Which city are you based in?</div>
+        <div class="f"><input class="val" aria-label="City" value="Chennai" onChange="{{noop}}" style="height: 48px; border: 0; border-bottom: 2px solid #8fa3ff; padding: 0 4px; background: transparent; font: 400 24px Georgia, serif; color: #c9d3ff"><span class="bar pred" style="--d: 990ms; bottom: -7px"></span><span class="tag" style="--d: 990ms; left: 0; top: calc(100% + 14px)"><i></i>Check <span>· order email</span></span></div>
+        <span style="margin-top: 34px; align-self: flex-start; height: 38px; padding: 0 16px; border-radius: 6px; background: #8fa3ff; color: #1f2a44; font-weight: 700; display: flex; align-items: center; gap: 8px">OK <span style="font-weight: 400; font-size: 12px">press Enter ↵</span></span>
+      </div>
+    </div>
+
+    <!-- 5 Microsoft Forms -->
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; justify-content: space-between"><h2 style="margin: 0; font: 600 14px 'Inter Tight', sans-serif">Microsoft Forms</h2><span style="font-size: 12px; color: #6b6b73">Radio · mark after option</span></div>
+      <div style="flex: 1; background: #ffffff; border-radius: 20px; padding: 22px; display: flex; flex-direction: column; gap: 20px; font-family: 'Segoe UI', system-ui, sans-serif; color: #242424">
+        <div style="height: 6px; border-radius: 3px; background: #03787c"></div>
+        <div><div style="font-size: 15px; margin-bottom: 8px">1. Roll number</div><div class="f"><input class="val" aria-label="Roll number" value="CIT21CS047" onChange="{{noop}}" style="height: 34px; border: 1px solid #c8c6c4; border-radius: 2px; padding: 0 10px; background: #fff"><span class="bar sure" style="--d: 1100ms"></span></div></div>
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <div style="font-size: 15px; margin-bottom: 2px">2. Year of study</div>
+          <div style="display: flex; align-items: center; gap: 10px; height: 30px"><span style="width: 18px; height: 18px; border-radius: 999px; border: 1px solid #8a8886; box-sizing: border-box"></span>Second</div>
+          <div style="display: flex; align-items: center; gap: 10px; height: 30px"><span style="width: 18px; height: 18px; border-radius: 999px; border: 1px solid #03787c; box-sizing: border-box; display: grid; place-items: center"><span class="val" style="width: 10px; height: 10px; border-radius: 999px; background: #03787c"></span></span>Third<span class="tag sure" style="--d: 1210ms; position: relative"><i></i>Admission email</span></div>
+          <div style="display: flex; align-items: center; gap: 10px; height: 30px"><span style="width: 18px; height: 18px; border-radius: 999px; border: 1px solid #8a8886; box-sizing: border-box"></span>Final</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6 Jotform -->
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; justify-content: space-between"><h2 style="margin: 0; font: 600 14px 'Inter Tight', sans-serif">Jotform</h2><span style="font-size: 12px; color: #6b6b73">Sublabels · tag on label row</span></div>
+      <div style="flex: 1; background: #f3f3fe; border-radius: 20px; padding: 22px; display: flex; flex-direction: column; gap: 14px; font-family: Inter, system-ui, sans-serif; color: #2c3345">
+        <div style="font-weight: 600; font-size: 14px">Name</div>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: -6px">
+          <div><div class="f"><input class="val" aria-label="First name" value="Priya" onChange="{{noop}}" style="height: 40px; border: 1px solid #b8bdc9; border-radius: 4px; padding: 0 10px; background: #fff"><span class="bar sure" style="--d: 1320ms; bottom: -4px"></span></div><div style="font-size: 11px; color: #57647e; margin-top: 7px">First Name</div></div>
+          <div><div class="f"><input class="val" aria-label="Last name" value="Raman" onChange="{{noop}}" style="height: 40px; border: 1px solid #b8bdc9; border-radius: 4px; padding: 0 10px; background: #fff"><span class="bar sure" style="--d: 1430ms; bottom: -4px"></span></div><div style="font-size: 11px; color: #57647e; margin-top: 7px">Last Name</div></div>
+        </div>
+        <div class="f" style="height: 22px; display: flex; align-items: center"><span style="font-weight: 600; font-size: 14px">Date of birth</span><span class="tag" style="--d: 1540ms; right: 0; top: 0"><i></i>Check <span>· mark sheet</span></span></div>
+        <div class="f" style="margin-top: -8px"><div style="height: 40px; border: 1px solid #b8bdc9; border-radius: 4px; padding: 0 10px; background: #fff; display: flex; align-items: center; justify-content: space-between; box-sizing: border-box"><span class="val">03-14-2005</span><svg fill="none" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 2V6M8 2V6" stroke="#57647e" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path><path d="M13 4H11C7.22876 4 5.34315 4 4.17157 5.17157C3 6.34315 3 8.22876 3 12V14C3 17.7712 3 19.6569 4.17157 20.8284C5.34315 22 7.22876 22 11 22H13C16.7712 22 18.6569 22 19.8284 20.8284C21 19.6569 21 17.7712 21 14V12C21 8.22876 21 6.34315 19.8284 5.17157C18.6569 4 16.7712 4 13 4Z" stroke="#57647e" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path><path d="M3 10H21" stroke="#57647e" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path><path d="M12.1258 14H12.0008M12.1258 18H12.0008M7.625 14H7.5M7.625 18H7.5M16.625 14H16.5M12.2508 14C12.2508 14.1381 12.1389 14.25 12.0008 14.25C11.8628 14.25 11.7508 14.1381 11.7508 14C11.7508 13.8619 11.8628 13.75 12.0008 13.75C12.1389 13.75 12.2508 13.8619 12.2508 14ZM12.2508 18C12.2508 18.1381 12.1389 18.25 12.0008 18.25C11.8628 18.25 11.7508 18.1381 11.7508 18C11.7508 17.8619 11.8628 17.75 12.0008 17.75C12.1389 17.75 12.2508 17.8619 12.2508 18ZM7.75 14C7.75 14.1381 7.63807 14.25 7.5 14.25C7.36193 14.25 7.25 14.1381 7.25 14C7.25 13.8619 7.36193 13.75 7.5 13.75C7.63807 13.75 7.75 13.8619 7.75 14ZM7.75 18C7.75 18.1381 7.63807 18.25 7.5 18.25C7.36193 18.25 7.25 18.1381 7.25 18C7.25 17.8619 7.36193 17.75 7.5 17.75C7.63807 17.75 7.75 17.8619 7.75 18ZM16.75 14C16.75 14.1381 16.6381 14.25 16.5 14.25C16.3619 14.25 16.25 14.1381 16.25 14C16.25 13.8619 16.3619 13.75 16.5 13.75C16.6381 13.75 16.75 13.8619 16.75 14Z" stroke="#57647e" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg></div><span class="bar pred" style="--d: 1540ms; bottom: -4px"></span></div>
+        <div style="font-weight: 600; font-size: 14px">Phone</div>
+        <div class="f" style="margin-top: -6px"><input class="val" aria-label="Phone" value="(984) 001-2345" onChange="{{noop}}" style="height: 40px; border: 1px solid #b8bdc9; border-radius: 4px; padding: 0 10px; background: #fff"><span class="bar sure" style="--d: 1650ms; bottom: -4px"></span></div>
+      </div>
+    </div>
+
+    <!-- 7 React floating labels -->
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; justify-content: space-between"><h2 style="margin: 0; font: 600 14px 'Inter Tight', sans-serif">React app</h2><span style="font-size: 12px; color: #6b6b73">Helper-text slot · tag below</span></div>
+      <div style="flex: 1; background: #ffffff; border-radius: 20px; padding: 26px 22px; display: flex; flex-direction: column; gap: 22px; font-family: Roboto, sans-serif; color: rgb(0 0 0/.87)">
+        <div style="font-size: 20px; font-weight: 500">Create account</div>
+        <div class="f"><input class="val" aria-label="Email" value="priya.raman.dev@gmail.com" onChange="{{noop}}" style="height: 52px; border: 1px solid rgb(0 0 0/.23); border-radius: 4px; padding: 0 14px; background: #fff; font-size: 15px"><span style="position: absolute; left: 10px; top: -8px; padding: 0 4px; background: #fff; font-size: 12px; color: rgb(0 0 0/.6)">Email</span><span class="bar sure" style="--d: 1760ms"></span></div>
+        <div class="f" style="margin-bottom: 14px"><input class="val" aria-label="City" value="Chennai" onChange="{{noop}}" style="height: 52px; border: 1px solid rgb(0 0 0/.23); border-radius: 4px; padding: 0 14px; background: #fff; font-size: 15px"><span style="position: absolute; left: 10px; top: -8px; padding: 0 4px; background: #fff; font-size: 12px; color: rgb(0 0 0/.6)">City</span><span class="bar pred" style="--d: 1870ms"></span><span class="tag" style="--d: 1870ms; left: 10px; top: calc(100% + 11px)"><i></i>Check <span>· order email</span></span></div>
+        <div style="height: 52px; border: 1px solid rgb(0 0 0/.23); border-radius: 4px; padding: 0 14px; display: flex; align-items: center; color: rgb(0 0 0/.6); font-size: 15px; box-sizing: border-box">Password</div>
+      </div>
+    </div>
+
+    <!-- 8 Dark site -->
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; justify-content: space-between"><h2 style="margin: 0; font: 600 14px 'Inter Tight', sans-serif">Dark site</h2><span style="font-size: 12px; color: #6b6b73">Brighter line · dark tag</span></div>
+      <div class="dark" style="flex: 1; background: #0d1117; border-radius: 20px; padding: 26px 22px; display: flex; flex-direction: column; gap: 16px; font-family: system-ui, sans-serif; color: #e6edf3">
+        <div style="font-size: 20px; font-weight: 600">Hackfest team signup</div>
+        <div><div style="font-size: 13px; color: #9198a1; margin-bottom: 6px">GitHub</div><div class="f"><input class="val" aria-label="GitHub" value="priyaraman" onChange="{{noop}}" style="height: 38px; border: 1px solid #3d444d; border-radius: 6px; padding: 0 12px; background: #151b23"><span class="bar sure" style="--d: 1980ms"></span></div></div>
+        <div><div style="font-size: 13px; color: #9198a1; margin-bottom: 6px">Primary language</div><div class="f"><input class="val" aria-label="Primary language" value="TypeScript" onChange="{{noop}}" style="height: 38px; border: 1px solid #3d444d; border-radius: 6px; padding: 0 12px; background: #151b23"><span class="bar sure" style="--d: 2090ms"></span></div></div>
+        <div style="padding-bottom: 24px"><div style="font-size: 13px; color: #9198a1; margin-bottom: 6px">Team size</div><div class="f"><input class="val" aria-label="Team size" value="3" onChange="{{noop}}" style="height: 38px; border: 1px solid #3d444d; border-radius: 6px; padding: 0 12px; background: #151b23"><span class="bar pred" style="--d: 2200ms"></span><span class="tag" style="--d: 2200ms; left: 0; top: calc(100% + 12px)"><i></i>Check <span>· past form</span></span></div></div>
+      </div>
+    </div>
+
+    <!-- 9 Ripple -->
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; justify-content: space-between"><h2 style="margin: 0; font: 600 14px 'Inter Tight', sans-serif">One Change, three boxes</h2><span style="font-size: 12px; color: #6b6b73">Ripple · 180 ms apart</span></div>
+      <div style="flex: 1; background: #ffffff; border-radius: 20px; padding: 22px; display: flex; flex-direction: column; gap: 12px; font-family: system-ui, sans-serif; color: #212529">
+        <div style="display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 6px 0 14px; border-radius: 999px; border: 1px solid #0b0b0c; font: 500 13px Manrope, sans-serif"><span style="flex: 1">I’m a fresher</span>
+          <button class="press" onClick="{{ripple}}" aria-label="Rewrite" style="width: 28px; height: 28px; border: 0; border-radius: 999px; background: #262626; display: grid; place-items: center; cursor: pointer"><svg fill="none" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.5 12L4.99997 12" stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path><path d="M13 18C13 18 19 13.5811 19 12C19 10.4188 13 6 13 6" stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg></button>
+        </div>
+        <sc-if value="{{ripEven}}" hint-placeholder-val="{{true}}"><div style="display: flex; flex-direction: column; gap: 14px">
+          <div><div class="f" style="height: 20px; display: flex; align-items: center; margin-bottom: 5px"><span style="font-size: 13px">Years of experience</span><span class="tag upd" style="--d: {{r0}}; right: 0; top: -1px"><i></i>Updated</span></div><div class="f"><input class="val" aria-label="Years of experience" value="0" onChange="{{noop}}" style="height: 38px; border: 1px solid #ced4da; border-radius: 6px; padding: 0 12px; background: #fff"><span class="bar pred" style="--d: {{r0}}"></span></div></div>
+          <div><div class="f" style="height: 20px; display: flex; align-items: center; margin-bottom: 5px"><span style="font-size: 13px">Current role</span><span class="tag upd" style="--d: {{r1}}; right: 0; top: -1px"><i></i>Updated</span></div><div class="f"><input class="val" aria-label="Current role" value="Student" onChange="{{noop}}" style="height: 38px; border: 1px solid #ced4da; border-radius: 6px; padding: 0 12px; background: #fff"><span class="bar pred" style="--d: {{r1}}"></span></div></div>
+          <div><div class="f" style="height: 20px; display: flex; align-items: center; margin-bottom: 5px"><span style="font-size: 13px">Why join?</span><span class="tag upd" style="--d: {{r2}}; right: 0; top: -1px"><i></i>Updated</span></div><div class="f"><textarea class="val" aria-label="Why join" onChange="{{noop}}" value="Final-year CSE student who already builds on your SDK." style="height: 56px; border: 1px solid #ced4da; border-radius: 6px; padding: 8px 12px; background: #fff; resize: none"></textarea><span class="bar pred" style="--d: {{r2}}"></span></div></div>
+        </div></sc-if>
+        <sc-if value="{{ripOdd}}" hint-placeholder-val="{{false}}"><div style="display: flex; flex-direction: column; gap: 14px">
+          <div><div class="f" style="height: 20px; display: flex; align-items: center; margin-bottom: 5px"><span style="font-size: 13px">Years of experience</span><span class="tag upd" style="--d: {{r0}}; right: 0; top: -1px"><i></i>Updated</span></div><div class="f"><input class="val" aria-label="Years of experience" value="0" onChange="{{noop}}" style="height: 38px; border: 1px solid #ced4da; border-radius: 6px; padding: 0 12px; background: #fff"><span class="bar pred" style="--d: {{r0}}"></span></div></div>
+          <div><div class="f" style="height: 20px; display: flex; align-items: center; margin-bottom: 5px"><span style="font-size: 13px">Current role</span><span class="tag upd" style="--d: {{r1}}; right: 0; top: -1px"><i></i>Updated</span></div><div class="f"><input class="val" aria-label="Current role" value="Student" onChange="{{noop}}" style="height: 38px; border: 1px solid #ced4da; border-radius: 6px; padding: 0 12px; background: #fff"><span class="bar pred" style="--d: {{r1}}"></span></div></div>
+          <div><div class="f" style="height: 20px; display: flex; align-items: center; margin-bottom: 5px"><span style="font-size: 13px">Why join?</span><span class="tag upd" style="--d: {{r2}}; right: 0; top: -1px"><i></i>Updated</span></div><div class="f"><textarea class="val" aria-label="Why join" onChange="{{noop}}" value="Final-year CSE student who already builds on your SDK." style="height: 56px; border: 1px solid #ced4da; border-radius: 6px; padding: 8px 12px; background: #fff; resize: none"></textarea><span class="bar pred" style="--d: {{r2}}"></span></div></div>
+        </div></sc-if>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1400}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { run: 'runA', rip: 0 }; }
+  renderVals() {
+    const s = this.state;
+    const solo = s.rip > 0;
+    return {
+      runCls: s.run,
+      ripEven: s.rip % 2 === 0, ripOdd: s.rip % 2 === 1,
+      r0: solo ? '0ms' : '2310ms', r1: solo ? '180ms' : '2490ms', r2: solo ? '360ms' : '2670ms',
+      noop: () => {},
+      fill: () => this.setState({ run: s.run === 'runA' ? 'runB' : 'runA', rip: 0 }),
+      clear: () => this.setState({ run: 'idle', rip: 0 }),
+      ripple: () => this.setState({ rip: s.rip + 1, run: s.run === 'idle' ? 'runA' : s.run })
+    };
+  }
+}
+</script>
+</body>
+</html>

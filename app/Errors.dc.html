@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Errors</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.press{transition:transform 100ms cubic-bezier(.23,1,.32,1)}.press:active{transform:scale(.97)}
+a{color:#0b0b0c}a:hover{color:#1d5fd1}
+.stack{box-shadow:0 1px 2px rgb(0 0 0/.04), 0 14px 34px rgb(0 0 0/.06)!important}
+.go{background:linear-gradient(180deg,#58adff 0%,#2b8cf7 100%);color:#fff}
+.rb{display:grid;place-items:center;border:0;border-radius:999px;background:#b5b5b8;color:#fff;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 1280px; height: 560px; box-sizing: border-box; background: #f2f2f2; font-family: Manrope, system-ui, sans-serif; color: #0b0b0c; font-size: 14px; padding: 40px; display: flex; flex-direction: column; gap: 24px">
+  <h1 style="margin: 0; font-family: 'Inter Tight', sans-serif; font-weight: 600; font-size: 28px; letter-spacing: -0.025em">Errors</h1>
+  <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; align-items: start">
+
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <h2 style="margin: 0; font: 600 14px 'Inter Tight', sans-serif; color: #6b6b73">Sign-in fails</h2>
+      <div style="background: #ffffff; border-radius: 24px; padding: 20px; display: flex; flex-direction: column; gap: 16px; box-shadow: 0 18px 40px rgb(11 11 12/.08)">
+        <span style="width: 44px; height: 44px; border-radius: 999px; background: #fdecea; display: grid; place-items: center">
+          <svg fill="none" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke="#b42318" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></circle><path d="M12 8V12" stroke="#b42318" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path><path d="M12.125 15.75H12M12.25 15.75C12.25 15.8881 12.1381 16 12 16C11.8619 16 11.75 15.8881 11.75 15.75C11.75 15.6119 11.8619 15.5 12 15.5C12.1381 15.5 12.25 15.6119 12.25 15.75Z" stroke="#b42318" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg>
+        </span>
+        <div style="display: flex; flex-direction: column; gap: 4px">
+          <span style="font: 600 20px 'Inter Tight', sans-serif; letter-spacing: -0.02em">Couldn’t sign in</span>
+          <span style="color: #6b6b73; font-size: 13px">Google closed the window before access was given.</span>
+        </div>
+        <button class="press" style="height: 46px; border: 0; border-radius: 999px; background: linear-gradient(180deg,#58adff 0%,#2b8cf7 100%); color: #ffffff; font: 600 15px Manrope, sans-serif; cursor: pointer">Try again</button>
+        <a href="#" style="align-self: center; font-weight: 600; font-size: 14px; text-decoration: none">Upload instead</a>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <h2 style="margin: 0; font: 600 14px 'Inter Tight', sans-serif; color: #6b6b73">Gemini limit hit</h2>
+      <div style="background: #fafafa; border-radius: 24px; padding: 20px; display: flex; flex-direction: column; gap: 12px; height: 296px; box-sizing: border-box; position: relative">
+        <span style="height: 40px; border-radius: 10px; background: #e8f6ee; border: 1px solid #8cc9a8; display: flex; align-items: center; padding: 0 12px; font-size: 13px; font-weight: 500">Priya Raman</span>
+        <span style="height: 40px; border-radius: 10px; background: #e8f6ee; border: 1px solid #8cc9a8; display: flex; align-items: center; padding: 0 12px; font-size: 13px; font-weight: 500">priya.raman.dev@gmail.com</span>
+        <span style="height: 40px; border-radius: 10px; border: 1px solid #d4d4d8; box-sizing: border-box"></span>
+        <div style="position: absolute; left: 14px; right: 14px; bottom: 14px; background: #ffffff; border-radius: 18px; padding: 10px 10px 10px 12px; display: flex; align-items: center; gap: 10px; box-shadow: 0 18px 40px rgb(11 11 12/.14)">
+          <span style="width: 36px; height: 36px; border-radius: 12px; background: #fff3dc; display: grid; place-items: center; flex: none">
+            <svg fill="none" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke="#8a5300" stroke-width="1.5"></circle><path d="M12 8V12L14 14" stroke="#8a5300" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg>
+          </span>
+          <div style="flex: 1; min-width: 0; display: flex; flex-direction: column"><span style="font: 600 14px 'Inter Tight', sans-serif">AI limit reached</span><span style="font-size: 12px; color: #6b6b73">Resets 5:30 AM</span></div>
+          <button class="press" style="height: 36px; padding: 0 14px; border: 0; border-radius: 999px; background: linear-gradient(180deg,#58adff 0%,#2b8cf7 100%); color: #ffffff; font: 600 13px Manrope, sans-serif; white-space: nowrap">Fill 6 exact</button>
+        </div>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <h2 style="margin: 0; font: 600 14px 'Inter Tight', sans-serif; color: #6b6b73">No form found</h2>
+      <div style="background: #ffffff; border-radius: 24px; padding: 20px; display: flex; flex-direction: column; gap: 16px; box-shadow: 0 18px 40px rgb(11 11 12/.08)">
+        <span style="width: 44px; height: 44px; border-radius: 999px; background: #f4f4f5; display: grid; place-items: center">
+          <svg fill="none" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 17L21 21" stroke="#3f3f46" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path><path d="M19 11C19 6.58172 15.4183 3 11 3C6.58172 3 3 6.58172 3 11C3 15.4183 6.58172 19 11 19C15.4183 19 19 15.4183 19 11Z" stroke="#3f3f46" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg>
+        </span>
+        <span style="font: 600 20px 'Inter Tight', sans-serif; letter-spacing: -0.02em">No form on this page.</span>
+        <button class="press" style="height: 46px; border: 0; border-radius: 999px; background: #f4f4f4; color: #111111; color: #0b0b0c; font: 600 15px Manrope, sans-serif; cursor: pointer">Open side panel</button>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":560}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

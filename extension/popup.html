@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header><span class="logo"></span><b>Fill</b></header>
+  <section id="main">
+    <button id="go" class="go">Fill this page</button>
+    <p id="out" class="muted"></p>
+    <button id="edit" class="ghost">Profile</button>
+  </section>
+  <form id="profile" hidden>
+    <label>Full name<input name="name"></label>
+    <label>Email<input name="email" type="email"></label>
+    <label>Phone<input name="phone"></label>
+    <label>GitHub<input name="github"></label>
+    <label>LinkedIn<input name="linkedin"></label>
+    <label>College<input name="college"></label>
+    <label>Degree<input name="degree"></label>
+    <label>Experience<input name="experience"></label>
+    <label>Role<input name="role"></label>
+    <label>City<input name="city"></label>
+    <button class="go" type="submit">Save</button>
+  </form>
+  <script src="popup.js"></script>
+</body>
+</html>

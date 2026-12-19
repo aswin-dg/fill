@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fill a job application</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<script src="./experience-fact.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.press{transition:transform 100ms cubic-bezier(.23,1,.32,1),background-color 120ms}.press:active{transform:scale(.97)}
+.inp{width:100%;box-sizing:border-box;height:44px;padding:0 12px;border:1px solid #d4d4d8;border-radius:10px;background:#fff;font:500 14px Manrope,sans-serif;color:#0b0b0c;outline:none;transition:background-color 300ms,border-color 300ms}
+textarea.inp{height:112px;padding:10px 12px;resize:none;line-height:1.5}
+.bar{position:absolute;left:0;right:0;bottom:-6px;height:2px;border-radius:2px;opacity:0;transform-origin:0 50%;transition:opacity 300ms,background-color 300ms}.sure .bar{opacity:1;background:#13734a}.pred .bar{opacity:1;background:#f59e0b}
+.gw{position:relative;border-radius:10px}
+.gw::after,.gw::before{content:"";position:absolute;left:0;right:0;bottom:-7px;height:4px;border-radius:4px;background:linear-gradient(90deg,#2f7df6,#8b5cf6,#ec4899,#f59e0b);background-size:40% 100%;background-repeat:no-repeat;background-position:-60% 0;opacity:0;pointer-events:none;animation-delay:inherit}
+.gw::before{filter:blur(6px);bottom:-10px;height:10px}
+.gA::after,.gA::before{animation-name:swA;animation-duration:1.3s;animation-timing-function:cubic-bezier(.4,0,.2,1);animation-fill-mode:both}
+.gB::after,.gB::before{animation-name:swB;animation-duration:1.3s;animation-timing-function:cubic-bezier(.4,0,.2,1);animation-fill-mode:both}
+.gA>.inp{animation:inkA 1.3s cubic-bezier(.23,1,.32,1) both;animation-delay:inherit}.gB>.inp{animation:inkB 1.3s cubic-bezier(.23,1,.32,1) both;animation-delay:inherit}
+@keyframes swA{0%{opacity:1;background-position:-60% 0}80%{opacity:1}100%{opacity:0;background-position:160% 0}}
+@keyframes swB{0%{opacity:1;background-position:-60% 0}80%{opacity:1}100%{opacity:0;background-position:160% 0}}
+@keyframes inkA{0%,35%{color:transparent}}
+@keyframes inkB{0%,35%{color:transparent}}
+.card{font-family:Manrope,sans-serif;position:relative;animation:cardIn 340ms cubic-bezier(.32,.72,0,1) both;transform-origin:50% 0}
+.card.busy::after,.flow::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1.5px;background:linear-gradient(100deg,#2f7df6,#8b5cf6,#ec4899,#f59e0b,#2f7df6);background-size:300% 100%;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:flow 1.4s linear infinite;pointer-events:none}
+.skel{height:9px;border-radius:999px;background:linear-gradient(90deg,#ece9ff,#e3efff,#fde7f3,#ece9ff);background-size:300% 100%;animation:flow 1.2s linear infinite}
+.pill{animation:pillIn 420ms cubic-bezier(.32,.72,0,1) both}
+.tagIn{animation:tagIn 400ms cubic-bezier(.32,.72,0,1) both}@keyframes tagIn{from{opacity:0;transform:translateY(-4px) scale(.96)}}
+@keyframes cardIn{from{opacity:0;transform:translateY(-6px) scale(.98)}}
+@keyframes pillIn{from{opacity:0;transform:translateY(14px) scale(.96)}}
+@keyframes flow{to{background-position:-300% 0}}
+input::placeholder,textarea::placeholder{color:#8a8a92}
+@media (prefers-reduced-motion: reduce){.tagIn,.card,.pill,.skel,.card.busy::after,.flow::after{animation:none}}
+.stack{box-shadow:0 1px 2px rgb(0 0 0/.04), 0 14px 34px rgb(0 0 0/.06)!important}
+.go{background:linear-gradient(180deg,#58adff 0%,#2b8cf7 100%);color:#fff}
+.rb{display:grid;place-items:center;border:0;border-radius:999px;background:#b5b5b8;color:#fff;cursor:pointer}
+  .application-links { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 0 0 22px; font: 600 12px Manrope, sans-serif; }
+  .application-links a { color: #1d5fd1; }
+  .learn-prompt { margin-top: 10px; padding: 12px; border: 1px solid #dce8fb; border-radius: 12px; background: #f3f7ff; font: 500 13px/1.4 Manrope, sans-serif; }
+  .learn-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .learn-actions button { border: 0; border-radius: 999px; padding: 8px 12px; color: #1d5fd1; background: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+  .learn-actions .save-fact { background: #1d5fd1; color: #fff; }
+  .learn-status { margin: 8px 0 0; font-size: 12px; color: #304566; }
+  @media (max-width: 600px) {
+    .fill-artboard > div:first-child { display: none !important; }
+    .fill-artboard .application-form { margin-top: 20px !important; padding: 22px 18px !important; }
+    .fill-artboard .application-fields { grid-template-columns: minmax(0, 1fr) !important; }
+    .fill-artboard .sticky-fill { padding-right: 12px !important; padding-left: 12px !important; }
+    .fill-artboard .sticky-fill .pill { max-width: calc(100vw - 24px); min-width: 0 !important; }
+    .fill-artboard .card { left: 0 !important; right: auto !important; max-width: 100%; }
+  }
+</style>
+</helmet>
+<div class="fill-artboard" style="width: min(1280px, 100%); min-height: 1300px; box-sizing: border-box; background: #f2f2f2; font-family: Manrope, system-ui, sans-serif; color: #0b0b0c; font-size: 14px; display: flex; flex-direction: column">
+  <div style="height: 52px; display: flex; align-items: center; gap: 12px; padding: 0 16px; background: #f6f6f7; border-bottom: 1px solid #e4e4e7; flex: none">
+    <div style="display: flex; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 999px; background: #d4d4d8"></span><span style="width: 12px; height: 12px; border-radius: 999px; background: #d4d4d8"></span><span style="width: 12px; height: 12px; border-radius: 999px; background: #d4d4d8"></span></div>
+    <div style="flex: 1; max-width: 640px; margin: 0 auto; height: 32px; border-radius: 999px; background: #ffffff; display: flex; align-items: center; gap: 8px; padding: 0 14px; color: #6b6b73; font-size: 13px">
+      <svg fill="none" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z" stroke="currentColor" stroke-width="1.5"></path><path d="M12 13C13.1046 13 14 12.1046 14 11C14 9.89543 13.1046 9 12 9C10.8954 9 10 9.89543 10 11C10 12.1046 10.8954 13 12 13ZM12 13L12 16" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"></path></svg>
+      {{applicationUrl}}
+    </div>
+    <span style="width: 28px; height: 28px; border-radius: 9px; background: #262626; display: grid; place-items: center">
+      <svg fill="none" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2L15.5387 4.39157C15.9957 6.42015 17.5798 8.00431 19.6084 8.46127L22 9L19.6084 9.53873C17.5798 9.99569 15.9957 11.5798 15.5387 13.6084L15 16L14.4613 13.6084C14.0043 11.5798 12.4202 9.99569 10.3916 9.53873L8 9L10.3916 8.46127C12.4201 8.00431 14.0043 6.42015 14.4613 4.39158L15 2Z" stroke="#ffffff" stroke-linejoin="round" stroke-width="1.5"></path><path d="M7 12L7.38481 13.7083C7.71121 15.1572 8.84275 16.2888 10.2917 16.6152L12 17L10.2917 17.3848C8.84275 17.7112 7.71121 18.8427 7.38481 20.2917L7 22L6.61519 20.2917C6.28879 18.8427 5.15725 17.7112 3.70827 17.3848L2 17L3.70827 16.6152C5.15725 16.2888 6.28879 15.1573 6.61519 13.7083L7 12Z" stroke="#ffffff" stroke-linejoin="round" stroke-width="1.5"></path></svg>
+    </span>
+  </div>
+
+  <div style="flex: 1; background: #fafafa; position: relative; display: flex; flex-direction: column">
+    <div style="height: 64px; border-bottom: 1px solid #ececee; background: #ffffff; display: flex; align-items: center; padding: 0 48px; gap: 10px; font: 700 17px Georgia, serif">
+      <span style="width: 22px; height: 22px; border-radius: 6px; background: #6d28d9"></span>{{employer}}
+    </div>
+    <div class="application-form" style="width: min(720px, calc(100% - 24px)); box-sizing: border-box; margin: 40px auto 32px; background: #ffffff; border: 1px solid #ececee; border-radius: 12px; padding: 36px 40px; font-family: Georgia, serif">
+      <h1 style="margin: 0; font: 700 28px Georgia, serif; letter-spacing: -0.01em">{{applicationTitle}}</h1>
+      <p style="margin: 8px 0 28px; color: #6b6b73; font: 400 15px Georgia, serif">Bengaluru · Summer 2027</p>
+      <nav class="application-links" aria-label="Prototype applications">
+        <a href="./Fill.dc.html">Lumen Labs application</a>
+        <a href="./Fill.dc.html?application=orbit">Orbit application</a>
+        <a href="./Fill.dc.html?application=scoped">Scoped experience example</a>
+        <a href="./Profile.dc.html">Profile</a>
+      </nav>
+      <div class="application-fields" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 20px; align-items: start; font-family: Manrope, sans-serif">
+        <sc-for list="{{fields}}" as="f" hint-placeholder-count="11">
+          <div style="display: block; position: relative; {{f.span}}">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 22px; margin-bottom: 6px">
+              <label for="{{f.id}}" style="font: 600 13px Manrope, sans-serif; color: #27272a">{{f.label}}</label>
+              <sc-if value="{{f.showCheck}}" hint-placeholder-val="{{false}}"><span class="tagIn" style="display: inline-flex; align-items: center; gap: 5px; height: 22px; padding: 0 9px 0 7px; border-radius: 999px; background: #fff; box-shadow: 0 0 0 1px #e7e7ea, 0 1px 3px rgb(11 11 12/.08); font: 600 11px Manrope, sans-serif; color: #8a5300; white-space: nowrap"><i style="width: 7px; height: 7px; border-radius: 999px; background: #f59e0b"></i>Check <span style="color: #6b6b73; font-weight: 500">· {{f.source}}</span></span></sc-if>
+              <sc-if value="{{f.updated}}" hint-placeholder-val="{{false}}"><span class="tagIn" style="display: inline-flex; align-items: center; gap: 5px; height: 22px; padding: 0 9px 0 7px; border-radius: 999px; background: #fff; box-shadow: 0 0 0 1px #e7e7ea, 0 1px 3px rgb(11 11 12/.08); font: 600 11px Manrope, sans-serif; color: #1d5fd1; white-space: nowrap"><i style="width: 7px; height: 7px; border-radius: 999px; background: #2f7df6"></i>Updated</span></sc-if>
+            </div>
+            <div class="gw {{f.stateCls}} {{f.glowCls}}" style="animation-delay: {{f.delay}}">
+              <sc-if value="{{f.isText}}" hint-placeholder-val="{{true}}"><input id="{{f.id}}" class="inp" value="{{f.shown}}" onChange="{{noop}}" onFocus="{{f.open}}"></sc-if>
+              <sc-if value="{{f.isArea}}" hint-placeholder-val="{{false}}"><textarea id="{{f.id}}" class="inp" value="{{f.shown}}" onChange="{{noop}}" onFocus="{{f.open}}"></textarea></sc-if>
+              <span class="bar"></span>
+            </div>
+            <sc-if value="{{f.showLearnPrompt}}" hint-placeholder-val="{{false}}">
+              <section class="learn-prompt" aria-label="Save experience for future applications">
+                <strong>Remember this for future applications?</strong>
+                <div>Years of experience: {{pendingYears}}</div>
+                <div class="learn-actions">
+                  <button class="press save-fact" type="button" onClick="{{saveFact}}">Save to Profile</button>
+                  <button class="press" type="button" onClick="{{skipFact}}">Only this application</button>
+                </div>
+              </section>
+            </sc-if>
+            <sc-if value="{{f.showLearnStatus}}" hint-placeholder-val="{{false}}">
+              <p class="learn-status" role="status">{{learnStatus}}</p>
+            </sc-if>
+            <sc-if value="{{f.showCard}}" hint-placeholder-val="{{false}}">
+              <div class="card {{f.busyCls}}" style="position: absolute; top: calc(100% + 16px); {{f.cardPos}}; width: {{f.cardW}}; box-sizing: border-box; z-index: 5; background: {{f.tint}}; border-radius: 26px; padding: 18px 18px 14px 20px; box-shadow: 0 0 0 5px #ffffff, 0 20px 44px rgb(0 0 0/.13)">
+                <div style="position: absolute; top: -15px; right: -13px; display: flex; gap: 6px">
+                  <button class="press rb" aria-label="More" style="width: 34px; height: 34px; box-shadow: 0 0 0 4px #ffffff"><svg fill="none" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.00449 12.5V12M18.0045 12.5V12M12.0045 12.5V12M7.00449 12.5C7.00449 11.9477 6.55677 11.5 6.00449 11.5C5.4522 11.5 5.00449 11.9477 5.00449 12.5C5.00449 13.0523 5.4522 13.5 6.00449 13.5C6.55677 13.5 7.00449 13.0523 7.00449 12.5ZM19.0045 12.5C19.0045 11.9477 18.5568 11.5 18.0045 11.5C17.4522 11.5 17.0045 11.9477 17.0045 12.5C17.0045 13.0523 17.4522 13.5 18.0045 13.5C18.5568 13.5 19.0045 13.0523 19.0045 12.5ZM13.0045 12.5C13.0045 11.9477 12.5568 11.5 12.0045 11.5C11.4522 11.5 11.0045 11.9477 11.0045 12.5C11.0045 13.0523 11.4522 13.5 12.0045 13.5C12.5568 13.5 13.0045 13.0523 13.0045 12.5Z" stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"></path></svg></button>
+                  <button class="press rb" aria-label="Close" onClick="{{closeCard}}" style="width: 34px; height: 34px; box-shadow: 0 0 0 4px #ffffff"><svg fill="none" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9991 19L5 5.00098" stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8"></path><path d="M19 5L5.00092 18.999" stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8"></path></svg></button>
+                </div>
+                <sc-if value="{{f.isRewriting}}" hint-placeholder-val="{{false}}">
+                  <div style="display: flex; flex-direction: column; gap: 9px; padding: 6px 30px 10px 0"><div class="skel" style="width: 92%; height: 12px"></div><div class="skel" style="width: 64%; height: 12px"></div></div>
+                </sc-if>
+                <sc-if value="{{f.showValue}}" hint-placeholder-val="{{true}}">
+                  <div style="padding-right: 34px; font: 500 21px/1.32 'Inter Tight', sans-serif; letter-spacing: -0.015em; color: #111111; max-height: 84px; overflow: hidden; -webkit-mask-image: {{f.valMask}}; mask-image: {{f.valMask}}">{{f.value}}</div>
+                </sc-if>
+                <sc-if value="{{f.isChanging}}" hint-placeholder-val="{{false}}">
+                  <div style="margin-top: 14px; display: flex; flex-direction: column; gap: 8px">
+                    <div style="display: flex; align-items: flex-end; gap: 6px">
+                      <textarea aria-label="What should change" placeholder="What should change?" rows="1" value="{{changeText}}" onChange="{{onChangeText}}" onKeyDown="{{onChangeKey}}" style="flex: 1; min-width: 0; min-height: 40px; max-height: 160px; field-sizing: content; resize: none; overflow-y: auto; box-sizing: border-box; border: 0; border-radius: 20px; padding: 10px 16px; background: #ffffff; color: #111111; font: 500 14px/20px Manrope, sans-serif; outline: none"></textarea>
+                      <button class="press" onClick="{{applyChange}}" aria-label="Rewrite" style="width: 40px; height: 40px; border: 0; border-radius: 999px; background: #1c1c1e; display: grid; place-items: center; cursor: pointer; flex: none"><svg fill="none" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.5 12L4.99997 12" stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><path d="M13 18C13 18 19 13.5811 19 12C19 10.4188 13 6 13 6" stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg></button>
+                    </div>
+                    <div style="display: flex; gap: 6px">
+                      <button class="press" onClick="{{pickFresher}}" style="height: 30px; padding: 0 12px; border: 0; border-radius: 999px; background: #ffffff; color: #111111; font: 600 12px 'Inter Tight', sans-serif; cursor: pointer">I’m a fresher</button>
+                      <button class="press" onClick="{{pickShorter}}" style="height: 30px; padding: 0 12px; border: 0; border-radius: 999px; background: #ffffff; color: #111111; font: 600 12px 'Inter Tight', sans-serif; cursor: pointer">Shorter</button>
+                    </div>
+                  </div>
+                </sc-if>
+                <sc-if value="{{f.showActions}}" hint-placeholder-val="{{true}}">
+                  <div style="margin-top: 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px">
+                    <span style="display: flex; align-items: center; gap: 7px; min-width: 0; font: 600 13px 'Inter Tight', sans-serif; color: #8e8e93"><span style="width: 7px; height: 7px; border-radius: 999px; background: {{f.dot}}; flex: none"></span><span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{f.source}}</span></span>
+                    <div style="display: flex; gap: 6px; flex: none">
+                      <button class="press" onClick="{{f.startChange}}" style="height: 38px; padding: 0 16px; border: 0; border-radius: 999px; background: #ffffff; color: #111111; font: 600 14px 'Inter Tight', sans-serif; cursor: pointer">Change</button>
+                      <sc-if value="{{f.isPreview}}" hint-placeholder-val="{{false}}">
+                        <button class="press" onClick="{{f.commitOne}}" style="height: 38px; padding: 0 20px; border: 0; border-radius: 999px; background: linear-gradient(180deg,#58adff 0%,#2b8cf7 100%); color: #ffffff; font: 600 14px 'Inter Tight', sans-serif; cursor: pointer">Fill</button>
+                      </sc-if>
+                      <sc-if value="{{f.canFill}}" hint-placeholder-val="{{true}}">
+                        <button class="press" onClick="{{f.fillOne}}" style="height: 38px; padding: 0 20px; border: 0; border-radius: 999px; background: linear-gradient(180deg,#58adff 0%,#2b8cf7 100%); color: #ffffff; font: 600 14px 'Inter Tight', sans-serif; cursor: pointer">Fill</button>
+                      </sc-if>
+                      <sc-if value="{{f.filled}}" hint-placeholder-val="{{false}}">
+                        <span style="height: 38px; padding: 0 8px; display: flex; align-items: center; gap: 5px; font: 600 14px 'Inter Tight', sans-serif; color: #0f8a46"><svg fill="none" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 14L8.5 17.5L19 6.5" stroke="#0f8a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>Filled</span>
+                      </sc-if>
+                    </div>
+                  </div>
+                </sc-if>
+              </div>
+            </sc-if>
+          </div>
+        </sc-for>
+
+        <div>
+          <span style="display: block; font: 600 13px Manrope, sans-serif; margin-bottom: 6px; color: #27272a">Resume (PDF)</span>
+          <div style="height: 44px; border: 1px dashed {{leftBorder}}; border-radius: 10px; display: flex; align-items: center; padding: 0 12px; color: #6b6b73; font-size: 13px; gap: 8px">
+            <svg fill="none" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.99994 17C2.99994 17.93 2.99994 18.395 3.10216 18.7765C3.37956 19.8117 4.18821 20.6204 5.22348 20.8978C5.60498 21 6.06997 21 6.99994 21L16.9999 21C17.9299 21 18.3949 21 18.7764 20.8978C19.8117 20.6204 20.6203 19.8117 20.8977 18.7765C20.9999 18.395 20.9999 17.93 20.9999 17" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path><path d="M16.5 7.49993C16.5 7.49993 13.1858 2.99997 12 2.99996C10.8141 2.99995 7.50002 7.49996 7.50002 7.49996M12 3.99996V16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg>Choose file
+          </div>
+        </div>
+        <label style="display: flex; align-items: center; gap: 10px; align-self: end; height: 44px; padding: 0 12px; border: 1px dashed {{leftBorder}}; border-radius: 10px; font: 500 13px Manrope, sans-serif; color: #27272a">
+          <input type="checkbox">I confirm these details are true
+        </label>
+      </div>
+      <button style="margin-top: 28px; height: 46px; padding: 0 28px; border: 0; border-radius: 8px; background: #6d28d9; color: #ffffff; font: 700 15px Georgia, serif">Submit application</button>
+    </div>
+
+    <div class="sticky-fill" style="position: sticky; bottom: 24px; margin-top: auto; display: flex; justify-content: flex-end; padding: 0 24px 24px; pointer-events: none">
+      <div style="pointer-events: auto">
+        <sc-if value="{{isIntro}}" hint-placeholder-val="{{true}}">
+          <div class="pill stack" style="width: 460px; position: relative; box-sizing: border-box; background: #ffffff; border-radius: 32px; padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 18px">
+            <div style="display: flex; align-items: center; justify-content: space-between">
+              <span style="display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px 0 10px; border-radius: 999px; background: #f4f4f4; color: #3a3a3c; font: 600 14px 'Inter Tight', sans-serif"><svg fill="none" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.4961 2.00027H9.49609C8.66767 2.00027 7.99609 2.67185 7.99609 3.50027C7.99609 4.3287 8.66767 5.00027 9.49609 5.00027H14.4961C15.3245 5.00027 15.9961 4.3287 15.9961 3.50027C15.9961 2.67185 15.3245 2.00027 14.4961 2.00027Z" stroke="#3a3a3c" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path><path d="M7.99609 15.0003H11.4247M7.99609 11.0003H15.9961" stroke="#3a3a3c" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path><path d="M15.9961 3.50027C17.5496 3.54709 18.4761 3.72035 19.1174 4.36164C19.9961 5.24032 19.9961 6.65451 19.9961 9.4829L19.9961 15.9997C19.9961 18.8282 19.9961 20.2424 19.1174 21.1211C18.2387 21.9997 16.8245 21.9997 13.9961 21.9997L9.99609 21.9997C7.16767 21.9997 5.75346 21.9997 4.87478 21.1211C3.9961 20.2424 3.9961 18.8282 3.99609 15.9998L3.99611 9.48296C3.9961 6.65453 3.9961 5.24031 4.87478 4.36163C5.51606 3.72034 6.44261 3.54708 7.99599 3.50027" stroke="#3a3a3c" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg>Job application</span>
+              <button class="press rb" aria-label="Dismiss" onClick="{{reset}}" style="width: 30px; height: 30px"><svg fill="none" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9991 19L5 5.00098" stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"></path><path d="M19 5L5.00092 18.999" stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"></path></svg></button>
+            </div>
+            <span style="font: 600 30px/1.1 'Inter Tight', sans-serif; letter-spacing: -0.03em; color: #111111">Fill 11 boxes</span>
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+              <div style="display: flex; flex-wrap: wrap; gap: 6px; max-width: 220px"><span style="display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px 0 9px; border-radius: 10px; background: #e9f8ef; color: #0f8a46; font: 600 14px 'Inter Tight', sans-serif; white-space: nowrap"><svg fill="none" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22C17.5228 22 22 17.5228 22 12Z" stroke="#0f8a46" stroke-width="2"></path><path d="M8 12.5L10.5 15L16 9" stroke="#0f8a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>6 sure</span><span style="display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px 0 9px; border-radius: 10px; background: #fff1e3; color: #e46b0e; font: 600 14px 'Inter Tight', sans-serif; white-space: nowrap"><svg fill="none" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12C2.5 7.52166 2.5 5.28249 3.89124 3.89124C5.28249 2.5 7.52166 2.5 12 2.5C16.4783 2.5 18.7175 2.5 20.1088 3.89124C21.5 5.28249 21.5 7.52166 21.5 12C21.5 16.4783 21.5 18.7175 20.1088 20.1088C18.7175 21.5 16.4783 21.5 12 21.5C7.52166 21.5 5.28249 21.5 3.89124 20.1088C2.5 18.7175 2.5 16.4783 2.5 12Z" stroke="#e46b0e" stroke-linejoin="round" stroke-width="2"></path><path d="M12.0078 10.5082C11.1794 10.5082 10.5078 11.1798 10.5078 12.0082C10.5078 12.8366 11.1794 13.5082 12.0078 13.5082C12.8362 13.5082 13.5078 12.8366 13.5078 12.0082C13.5078 11.1798 12.8362 10.5082 12.0078 10.5082ZM12.0078 10.5082V6.99902M15.0147 15.0198L13.0661 13.0712" stroke="#e46b0e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>5 to check</span><span style="display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px 0 9px; border-radius: 10px; background: #eaf2ff; color: #2f6fe0; font: 600 14px 'Inter Tight', sans-serif; white-space: nowrap"><svg fill="none" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21.0001C19.713 17.269 16.7289 14.3151 12.995 14.0662L12 13.9999C11.6446 14.0096 11.3134 14.0225 11.0008 14.0378C7.3 14.2192 4.28417 17.3057 4 21.0001" stroke="#2f6fe0" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><circle cx="12" cy="6.99988" r="4" stroke="#2f6fe0" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></circle></svg>2 need you</span></div>
+              <div style="display: flex; gap: 8px; flex: none; align-self: flex-end">
+                <button class="press" onClick="{{review}}" style="height: 48px; padding: 0 20px; border: 0; border-radius: 999px; background: #f4f4f4; color: #111111; font: 600 15px 'Inter Tight', sans-serif; cursor: pointer">Review</button>
+                <button class="press" onClick="{{fillAll}}" style="height: 48px; padding: 0 26px; border: 0; border-radius: 999px; background: linear-gradient(180deg,#58adff 0%,#2b8cf7 100%); color: #ffffff; font: 600 15px 'Inter Tight', sans-serif; cursor: pointer; box-shadow: 0 6px 14px rgb(43 140 247/.25)">Fill all</button>
+              </div>
+            </div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{isWorking}}" hint-placeholder-val="{{false}}">
+          <div class="pill" style="display: flex; align-items: center; gap: 14px; min-width: 420px; box-sizing: border-box; background: #1c1c1e; color: #ffffff; border-radius: 999px; padding: 8px 8px 8px 22px; box-shadow: 0 18px 40px rgb(0 0 0/.22)">
+            <div style="display: flex; flex-direction: column; gap: 7px; flex: 1">
+              <span style="font: 600 16px 'Inter Tight', sans-serif; font-variant-numeric: tabular-nums">{{workTitle}}</span>
+              <div style="height: 4px; border-radius: 999px; background: #3a3a3c; overflow: hidden"><div style="height: 100%; width: {{pct}}; background: #4aa3ff; border-radius: 999px; transition: width 300ms cubic-bezier(.23,1,.32,1)"></div></div>
+            </div>
+            <sc-if value="{{showSteps}}" hint-placeholder-val="{{true}}">
+              <button class="press" aria-label="Previous box" onClick="{{prev}}" style="width: 44px; height: 44px; border: 0; border-radius: 999px; background: #2c2c2e; display: grid; place-items: center; cursor: pointer"><svg style="transform: scaleX(-1)" fill="none" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.00005 6C9.00005 6 15 10.4189 15 12C15 13.5812 9 18 9 18" stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg></button>
+              <button class="press" aria-label="Next box" onClick="{{next}}" style="width: 44px; height: 44px; border: 0; border-radius: 999px; background: #2c2c2e; display: grid; place-items: center; cursor: pointer"><svg fill="none" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.00005 6C9.00005 6 15 10.4189 15 12C15 13.5812 9 18 9 18" stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg></button>
+            </sc-if>
+            <sc-if value="{{showFillAllSmall}}" hint-placeholder-val="{{true}}">
+              <button class="press" onClick="{{fillAll}}" style="height: 44px; padding: 0 20px; border: 0; border-radius: 999px; background: linear-gradient(180deg,#58adff 0%,#2b8cf7 100%); color: #ffffff; font: 600 15px 'Inter Tight', sans-serif; cursor: pointer">Fill all</button>
+            </sc-if>
+            <button class="press" aria-label="Stop" onClick="{{reset}}" style="width: 44px; height: 44px; border: 0; border-radius: 999px; background: #ffffff; display: grid; place-items: center; cursor: pointer"><span style="width: 12px; height: 12px; border-radius: 3px; background: #1c1c1e"></span></button>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{isDone}}" hint-placeholder-val="{{false}}">
+          <div class="pill stack" style="width: 460px; position: relative; box-sizing: border-box; background: #ffffff; border-radius: 32px; padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 18px">
+            <div style="display: flex; align-items: center; justify-content: space-between">
+              <span style="display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px 0 10px; border-radius: 999px; background: #f4f4f4; color: #3a3a3c; font: 600 14px 'Inter Tight', sans-serif"><span style="width: 14px; height: 14px; border-radius: 999px; border: 1.6px dashed #3a3a3c; box-sizing: border-box"></span>Not submitted</span>
+              <button class="press rb" aria-label="Dismiss" onClick="{{reset}}" style="width: 30px; height: 30px"><svg fill="none" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9991 19L5 5.00098" stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"></path><path d="M19 5L5.00092 18.999" stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"></path></svg></button>
+            </div>
+            <span style="font: 600 30px/1.1 'Inter Tight', sans-serif; letter-spacing: -0.03em; color: #111111">{{doneTitle}}</span>
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+              <div style="display: flex; flex-wrap: wrap; gap: 6px; max-width: 220px"><span style="display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px 0 9px; border-radius: 10px; background: #fff1e3; color: #e46b0e; font: 600 14px 'Inter Tight', sans-serif; white-space: nowrap"><svg fill="none" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12C2.5 7.52166 2.5 5.28249 3.89124 3.89124C5.28249 2.5 7.52166 2.5 12 2.5C16.4783 2.5 18.7175 2.5 20.1088 3.89124C21.5 5.28249 21.5 7.52166 21.5 12C21.5 16.4783 21.5 18.7175 20.1088 20.1088C18.7175 21.5 16.4783 21.5 12 21.5C7.52166 21.5 5.28249 21.5 3.89124 20.1088C2.5 18.7175 2.5 16.4783 2.5 12Z" stroke="#e46b0e" stroke-linejoin="round" stroke-width="2"></path><path d="M12.0078 10.5082C11.1794 10.5082 10.5078 11.1798 10.5078 12.0082C10.5078 12.8366 11.1794 13.5082 12.0078 13.5082C12.8362 13.5082 13.5078 12.8366 13.5078 12.0082C13.5078 11.1798 12.8362 10.5082 12.0078 10.5082ZM12.0078 10.5082V6.99902M15.0147 15.0198L13.0661 13.0712" stroke="#e46b0e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>{{checkN}} to check</span><span style="display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px 0 9px; border-radius: 10px; background: #eaf2ff; color: #2f6fe0; font: 600 14px 'Inter Tight', sans-serif; white-space: nowrap"><svg fill="none" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21.0001C19.713 17.269 16.7289 14.3151 12.995 14.0662L12 13.9999C11.6446 14.0096 11.3134 14.0225 11.0008 14.0378C7.3 14.2192 4.28417 17.3057 4 21.0001" stroke="#2f6fe0" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><circle cx="12" cy="6.99988" r="4" stroke="#2f6fe0" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></circle></svg>2 need you</span></div>
+              <div style="display: flex; gap: 8px; flex: none; align-self: flex-end">
+                <button class="press" onClick="{{reset}}" style="height: 48px; padding: 0 20px; border: 0; border-radius: 999px; background: #f4f4f4; color: #111111; font: 600 15px 'Inter Tight', sans-serif; cursor: pointer">Undo</button>
+                <button class="press" onClick="{{review}}" style="height: 48px; padding: 0 26px; border: 0; border-radius: 999px; background: linear-gradient(180deg,#58adff 0%,#2b8cf7 100%); color: #ffffff; font: 600 15px 'Inter Tight', sans-serif; cursor: pointer; box-shadow: 0 6px 14px rgb(43 140 247/.25)">Review</button>
+              </div>
+            </div>
+          </div>
+        </sc-if>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1300}}'>
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    const application = new URLSearchParams(window.location.search).get('application');
+    this.application = application === 'orbit' || application === 'scoped' ? application : 'lumen';
+    this.employer = this.application === 'orbit' ? 'Orbit' : 'Lumen Labs';
+    this.employerShort = this.application === 'orbit' ? 'Orbit' : 'Lumen';
+    this.state = this.fresh();
+    this.timers = [];
+  }
+  base() {
+    return [
+      { id: 'name', label: 'Full name', kind: 'sure', source: 'Google account', value: 'Priya Raman' },
+      { id: 'email', label: 'Email', kind: 'sure', source: 'Google account', value: 'priya.raman.dev@gmail.com' },
+      { id: 'phone', label: 'Phone', kind: 'sure', source: 'Contacts', value: '+91 98400 12345' },
+      { id: 'github', label: 'GitHub', kind: 'sure', source: 'GitHub', value: 'github.com/priyaraman' },
+      { id: 'college', label: 'College', kind: 'sure', source: 'Admission email', value: 'Coromandel Institute of Technology' },
+      { id: 'degree', label: 'Degree and graduation year', kind: 'sure', source: 'Admission email', value: 'B.Tech CSE, 2027' },
+      {
+        id: 'exp',
+        label: this.application === 'scoped' ? 'Years of experience with TypeScript'
+          : this.application === 'orbit' ? 'Total work experience (years)' : 'Years of experience',
+        experience: this.application === 'scoped' ? 'scoped' : 'general',
+        kind: 'pred', source: 'Resume, Drive', value: '1'
+      },
+      { id: 'role', label: 'Current role', kind: 'pred', source: 'Resume, Drive', value: 'Software intern, Kestrel Pay' },
+      { id: 'tshirt', label: 'T-shirt size', kind: 'pred', source: 'Past Google Form', value: 'M' },
+      { id: 'heard', label: 'How did you hear about us?', kind: 'pred', source: 'Past forms', value: 'LinkedIn' },
+      { id: 'why', label: 'Why do you want to join ' + this.employer + '?', kind: 'pred', source: 'Drafted from resume and GitHub', area: true,
+        value: 'I spent the last year shipping payment flows at Kestrel Pay and want to work on developer tools at scale. I already use ' + this.employerShort + '’s open-source SDK in two of my projects.' }
+    ];
+  }
+  fresh() {
+    const f = {};
+    const years = window.FillExperience.read();
+    this.base().forEach((b) => {
+      const learned = b.experience === 'general' && years !== null;
+      f[b.id] = { value: learned ? String(years) : b.value, learned, filled: false, g: 0, delay: 0, updated: false };
+    });
+    return {
+      mode: 'intro', cards: false, open: null, f, changing: null, changeText: '', rewriting: null,
+      toast: '', preview: null, pendingYears: null, learnStatus: ''
+    };
+  }
+  componentDidMount() { this.mq = window.matchMedia('(prefers-reduced-motion: reduce)'); }
+  componentWillUnmount() { this.timers.forEach(clearTimeout); }
+  later(fn, ms) { const t = setTimeout(fn, this.mq && this.mq.matches ? 0 : ms); this.timers.push(t); }
+  patch(id, obj) { const f = { ...this.state.f }; f[id] = { ...f[id], ...obj }; this.setState({ f }); }
+  glow(id, delay, extra) { const cur = this.state.f[id]; this.patch(id, { g: cur.g + 1, delay: delay || 0, ...(extra || {}) }); }
+  fillAll() {
+    const ids = this.base().map((b) => b.id).filter((id) => !this.state.f[id].filled);
+    this.setState({ mode: 'filling', changing: null });
+    ids.forEach((id, i) => this.later(() => this.glow(id, 0, { filled: true }), i * 110));
+    this.later(() => this.setState({ mode: 'done' }), ids.length * 110 + 500);
+  }
+  fillOne(id) {
+    this.glow(id, 0, { filled: true, kept: null });
+    const ids = this.base().map((b) => b.id);
+    const left = ids.filter((x) => x !== id && !this.state.f[x].filled);
+    if (!left.length) { this.setState({ open: null }); this.later(() => this.setState({ mode: 'done' }), 500); return; }
+    const after = ids.slice(ids.indexOf(id) + 1).find((x) => left.indexOf(x) >= 0) || left[0];
+    this.later(() => this.setState({ open: after, changing: null }), 450);
+  }
+  step(dir) {
+    const ids = this.base().map((b) => b.id);
+    const i = Math.max(0, ids.indexOf(this.state.open));
+    this.setState({ open: ids[(i + dir + ids.length) % ids.length], changing: null });
+  }
+  infer(id, raw) {
+    const f = this.state.f;
+    if (!raw.trim()) return [[id, f[id].value]];
+    const t = raw.toLowerCase();
+    const out = {};
+    const set = (k, v) => { out[k] = v; };
+    const cap = (x) => x.charAt(0).toUpperCase() + x.slice(1);
+    const roleNow = f.role.value;
+    let company = (roleNow.split(', ')[1] || '').trim();
+    let title = null, years = null, fresher = false;
+    if (/fresh|student|no (work )?experience|not working|final.?year/.test(t)) fresher = true;
+    const ym = t.match(/(\d+(?:\.\d+)?)\s*\+?\s*(?:years?|yrs?)/);
+    if (ym) years = ym[1];
+    const cm = raw.match(/\b(?:at|with|for|in)\s+([A-Z][\w&.-]*(?:\s+[A-Z][\w&.-]*)*)/);
+    if (cm && !/^(I|The)$/.test(cm[1])) company = cm[1];
+    const spec = (t.match(/front.?end|back.?end|full.?stack|mobile|data|ml|design|product|devops/) || [])[0];
+    const lvl = /intern/.test(t) ? 'intern' : /engineer|developer|sde/.test(t) ? 'engineer' : null;
+    if (spec || lvl || cm) title = cap(((spec ? { frontend: 'frontend', backend: 'backend', fullstack: 'full-stack', mobile: 'mobile', data: 'data', ml: 'ML', design: 'design', product: 'product', devops: 'DevOps' }[spec.replace(/[^a-z]/g, '')] + ' ' : '') + (lvl || (roleNow.indexOf('intern') >= 0 ? 'intern' : 'engineer'))).trim());
+    if (fresher) {
+      set('exp', '0');
+      set('role', 'Student, ' + f.college.value);
+      set('why', 'As a final-year CSE student I’ve built two open-source tools on ' + this.employerShort + '’s SDK. I want to learn how developer platforms are built at scale, and I ship fast.');
+    } else if (years || title) {
+      if (years) set('exp', years);
+      const tt = title || cap(roleNow.split(', ')[0]);
+      if (title || cm) set('role', tt + (company ? ', ' + company : ''));
+      const yrs = years || f.exp.value;
+      set('why', 'I’ve spent ' + (yrs === '1' ? 'the last year' : yrs + ' years') + ' as a ' + tt.toLowerCase() + (company ? ' at ' + company : '') + ', and I already use Lumen’s open-source SDK in two of my projects. I want to work on developer tools at scale.');
+    }
+    if (/short|concise|brief/.test(t)) set('why', id === 'why' || out.why ? 'I build on ' + this.employerShort + '’s SDK already and want to work on developer tools at scale.' : f.why.value);
+    const hm = t.match(/referr|friend|twitter|\bx\b|instagram|campus|college|naukri|linkedin|github|newsletter/);
+    if (hm && (id === 'heard' || /hear|found|came|saw/.test(t))) set('heard', { referr: 'Referral', friend: 'Referral from a friend', twitter: 'X (Twitter)', x: 'X (Twitter)', instagram: 'Instagram', campus: 'Campus placement', college: 'Campus placement', naukri: 'Naukri', linkedin: 'LinkedIn', github: 'GitHub', newsletter: 'Newsletter' }[hm[0]]);
+    const sm = t.match(/\b(xxl|xl|xs|s|m|l|small|medium|large)\b/);
+    if (sm && (id === 'tshirt' || /size|t.?shirt/.test(t))) set('tshirt', { small: 'S', medium: 'M', large: 'L' }[sm[1]] || sm[1].toUpperCase());
+    const gm = t.match(/(20\d\d)/);
+    if (gm && (id === 'degree' || /graduat|batch|pass/.test(t))) set('degree', f.degree.value.replace(/20\d\d/, gm[1]));
+    if (!(id in out)) {
+      const area = this.base().find((b) => b.id === id).area;
+      set(id, area ? f[id].value.replace(/\.?$/, '. ') + cap(raw.trim()).replace(/\.?$/, '.') : cap(raw.trim()));
+    }
+    return Object.keys(out).map((k) => [k, out[k]]).filter(([k, v]) => v !== f[k].value || k === id);
+  }
+  applyChange(text) {
+    const id = this.state.changing;
+    if (!id) return;
+    const correction = text ?? this.state.changeText;
+    let edits = this.infer(id, correction);
+    if (this.application === 'scoped') {
+      // A technology-specific answer and general work history are independent.
+      edits = edits.filter(([target]) => (id === 'exp') === (target === 'exp'));
+    }
+    const field = this.base().find((b) => b.id === id);
+    const years = field.experience === 'general' && window.FillExperience.learningEnabled()
+      ? window.FillExperience.fromCorrection(correction) : null;
+    if (years !== null) edits.find(([fieldId]) => fieldId === id)[1] = String(years);
+    this.setState({ changing: null, rewriting: id, changeText: '' });
+    edits.sort((a, b) => (a[0] === id ? -1 : b[0] === id ? 1 : 0));
+    this.later(() => this.setState({ rewriting: null, preview: { id, edits, years } }), 1100);
+  }
+  commit(id, edits, years) {
+    const touchesExperience = edits.some(([fieldId]) => fieldId === 'exp');
+    this.setState({
+      preview: null, open: null,
+      ...(touchesExperience ? { pendingYears: years, learnStatus: '' } : {})
+    });
+    const own = edits.find((e) => e[0] === id);
+    const others = edits.filter((e) => e[0] !== id);
+    this.glow(id, 0, { value: own[1], updated: true, filled: true, kept: null, fromNote: true, learned: false });
+    others.forEach(([eid, val], i) => this.later(() => {
+      const cur = this.state.f[eid];
+      this.glow(eid, 0, { value: val, updated: true, fromNote: true, learned: false, kept: cur.filled ? (cur.kept || cur.value) : null });
+    }, 200 + i * 180));
+    this.setState({ toast: others.length ? others.length + (others.length === 1 ? ' suggestion' : ' suggestions') + ' updated' : 'Filled' });
+    this.later(() => this.setState({ toast: '' }), 2600);
+    this.later(() => { const done = this.base().every((b) => this.state.f[b.id].filled && !this.state.f[b.id].kept); if (done) this.setState({ mode: 'done' }); }, others.length * 180 + 400);
+  }
+  saveFact() {
+    const years = this.state.pendingYears;
+    if (years === null) return;
+    if (!window.FillExperience.learningEnabled()) {
+      this.setState({ pendingYears: null, learnStatus: 'Learning is off. Applied to this application only.' });
+    } else if (window.FillExperience.save(years)) {
+      this.setState({ pendingYears: null, learnStatus: 'Saved to Profile' });
+    } else {
+      this.setState({ learnStatus: 'Couldn’t save to Profile. The correction still applies here.' });
+    }
+  }
+  renderVals() {
+    const s = this.state;
+    const base = this.base();
+    const filledN = base.filter((b) => s.f[b.id].filled).length;
+    const checkN = base.filter((b) => s.f[b.id].filled && b.kind === 'pred').length;
+    const fields = base.map((b, i) => {
+      const st = s.f[b.id];
+      const isChanging = s.changing === b.id;
+      const isRewriting = s.rewriting === b.id;
+      const pv = s.preview && s.preview.id === b.id ? s.preview : null;
+      const pvVal = pv ? (pv.edits.find((e) => e[0] === b.id) || [b.id, st.value])[1] : null;
+      return {
+        id: b.id, label: b.label, source: pv ? (pv.edits.filter((e) => e[0] !== b.id).length ? '+' + pv.edits.filter((e) => e[0] !== b.id).length + ' suggestions' : 'Rewritten') : st.fromNote ? 'From your note' : st.learned ? 'Learned' : b.source, value: pv ? pvVal : st.value, filled: st.filled && !st.kept && !pv, updated: st.updated,
+        showLearnPrompt: b.id === 'exp' && s.pendingYears !== null && !isChanging && !isRewriting && !pv,
+        showLearnStatus: b.id === 'exp' && Boolean(s.learnStatus),
+        span: b.area ? 'grid-column: 1 / -1' : '',
+        isText: !b.area, isArea: !!b.area,
+        shown: st.filled ? (st.kept || st.value) : '',
+        stateCls: st.filled ? b.kind : '',
+        glowCls: st.g === 0 ? '' : st.g % 2 ? 'gA' : 'gB',
+        delay: st.delay + 'ms',
+        showCard: s.cards && s.open === b.id,
+        showCheck: st.filled && b.kind === 'pred' && !st.updated,
+        cardPos: b.area || i % 2 === 0 ? 'left: 0' : 'right: 0',
+        cardW: b.area ? '100%' : '340px',
+        open: () => { if (s.cards) this.setState({ open: b.id, changing: null }); },
+        cardDelay: (i * 35) + 'ms',
+        busyCls: isRewriting ? 'busy' : '',
+        dot: pv ? '#2f7df6' : b.kind === 'sure' ? '#2fb35a' : '#e0a400',
+        kindInk: b.kind === 'sure' ? '#34c759' : '#ff9f0a',
+        kindLabel: b.kind === 'sure' ? 'Sure' : 'Check',
+        isChanging, isRewriting,
+        showValue: !isRewriting, tint: pv ? '#edf3fc' : b.kind === 'sure' ? '#eef5ef' : '#f8f2df', valMask: b.area ? 'linear-gradient(#000 45%, transparent 100%)' : 'none',
+        showActions: !isChanging && !isRewriting,
+        isPreview: !!pv, notPreview: !pv, multi: !!pv && pv.edits.length > 1 && pv.edits.some((e) => e[0] === b.id), allLabel: pv ? 'Same for all ' + pv.edits.length : '',
+        commitOne: () => this.commit(b.id, pv.edits.some((e) => e[0] === b.id) ? pv.edits : [[b.id, pvVal]].concat(pv.edits), pv.years),
+        redo: () => this.setState({ preview: null, changing: b.id, changeText: '' }),
+        canFill: (!st.filled || !!st.kept) && !pv,
+        fillOne: () => this.fillOne(b.id),
+        startChange: () => this.setState({ preview: null, changing: b.id, changeText: '' })
+      };
+    });
+    const working = s.mode === 'review' || s.mode === 'filling';
+    const isOrbit = this.application === 'orbit';
+    return {
+      employer: this.employer,
+      applicationUrl: isOrbit ? 'careers.orbit.example/apply/engineering' : 'careers.lumenlabs.in/apply/product-engineering-intern',
+      applicationTitle: isOrbit ? 'Engineering Associate' : 'Product Engineering Intern',
+      pendingYears: s.pendingYears === null ? '' : String(s.pendingYears),
+      learnStatus: s.learnStatus,
+      saveFact: () => this.saveFact(),
+      skipFact: () => this.setState({ pendingYears: null, learnStatus: 'Applied to this application only' }),
+      fields,
+      noop: () => {},
+      closeCard: () => this.setState({ open: null, changing: null, preview: null }),
+      changeText: s.changeText,
+      onChangeText: (e) => this.setState({ changeText: e.target.value }),
+      onChangeKey: (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); this.applyChange(); } if (e.key === 'Escape') this.setState({ changing: null }); },
+      applyChange: () => this.applyChange(),
+      pickFresher: () => this.applyChange('I’m a fresher'),
+      pickShorter: () => this.applyChange('Shorter'),
+      isIntro: s.mode === 'intro',
+      isWorking: working,
+      isDone: s.mode === 'done',
+      markCls: s.mode === 'filling' || s.rewriting ? 'flow' : '',
+      workTitle: s.toast || (s.rewriting ? 'Rewriting…' : s.mode === 'filling' ? 'Filling ' + filledN + ' of 11' : filledN + ' of 11 filled'),
+      pct: Math.round((filledN / 11) * 100) + '%',
+      showFillAllSmall: s.mode === 'review' && filledN < 11,
+      showSteps: s.cards && s.mode !== 'filling',
+      prev: () => this.step(-1),
+      next: () => this.step(1),
+      doneTitle: s.toast || '11 filled', checkN,
+      hideCards: !s.cards,
+      leftBorder: s.mode === 'done' ? '#f59e0b' : '#d4d4d8',
+      review: () => { const ids = base.map((b) => b.id); const first = ids.find((x) => !s.f[x].filled) || ids.find((x) => base.find((b) => b.id === x).kind === 'pred') || ids[0]; this.setState({ cards: true, open: first, mode: s.mode === 'done' ? 'done' : 'review' }); },
+      fillAll: () => this.fillAll(),
+      reset: () => { this.timers.forEach(clearTimeout); this.timers = []; this.setState(this.fresh()); }
+    };
+  }
+}
+</script>
+</body>
+</html>

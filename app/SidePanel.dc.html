@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Side panel</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<script src="./experience-fact.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.press{transition:transform 100ms cubic-bezier(.23,1,.32,1),background-color 160ms,color 160ms}.press:active{transform:scale(.97)}
+.r{display:flex;align-items:center;gap:10px;min-height:44px;border-top:1px solid #e4e4e7}
+.r:first-child{border-top:0}
+.k{font-size:12px;color:#6b6b73}.v{font-size:14px;font-weight:600}
+.h{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#6b6b73;padding:12px 4px 6px}
+.tab{animation:tabIn 280ms cubic-bezier(.23,1,.32,1) both}
+.knob{transition:transform 220ms cubic-bezier(.32,.72,0,1)}
+@keyframes tabIn{from{opacity:0;transform:translateY(6px)}}
+@media (prefers-reduced-motion: reduce){.tab{animation:none}}
+.stack{box-shadow:0 1px 2px rgb(0 0 0/.04), 0 14px 34px rgb(0 0 0/.06)!important}
+.go{background:linear-gradient(180deg,#58adff 0%,#2b8cf7 100%);color:#fff}
+.rb{display:grid;place-items:center;border:0;border-radius:999px;background:#b5b5b8;color:#fff;cursor:pointer}
+</style>
+</helmet>
+<div style="width: min(400px, 100%); height: 900px; box-sizing: border-box; background: #f2f2f2; font-family: Manrope, system-ui, sans-serif; color: #0b0b0c; font-size: 14px; display: flex; flex-direction: column; padding: 16px; gap: 14px; overflow: hidden">
+  <div style="display: flex; align-items: center; gap: 10px">
+    <span style="width: 32px; height: 32px; border-radius: 10px; background: #262626; display: grid; place-items: center">
+      <svg fill="none" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2L15.5387 4.39157C15.9957 6.42015 17.5798 8.00431 19.6084 8.46127L22 9L19.6084 9.53873C17.5798 9.99569 15.9957 11.5798 15.5387 13.6084L15 16L14.4613 13.6084C14.0043 11.5798 12.4202 9.99569 10.3916 9.53873L8 9L10.3916 8.46127C12.4201 8.00431 14.0043 6.42015 14.4613 4.39158L15 2Z" stroke="#ffffff" stroke-linejoin="round" stroke-width="1.5"></path><path d="M7 12L7.38481 13.7083C7.71121 15.1572 8.84275 16.2888 10.2917 16.6152L12 17L10.2917 17.3848C8.84275 17.7112 7.71121 18.8427 7.38481 20.2917L7 22L6.61519 20.2917C6.28879 18.8427 5.15725 17.7112 3.70827 17.3848L2 17L3.70827 16.6152C5.15725 16.2888 6.28879 15.1573 6.61519 13.7083L7 12Z" stroke="#ffffff" stroke-linejoin="round" stroke-width="1.5"></path></svg>
+    </span>
+    <h1 style="margin: 0; flex: 1; font-family: 'Inter Tight', sans-serif; font-weight: 600; font-size: 18px; letter-spacing: -0.022em">Fill</h1>
+    <button aria-label="Close panel" class="press" style="width: 32px; height: 32px; border: 0; border-radius: 999px; background: transparent; display: grid; place-items: center; cursor: pointer">
+      <svg fill="none" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9991 19L5 5.00098" stroke="#3f3f46" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path><path d="M19 5L5.00092 18.999" stroke="#3f3f46" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg>
+    </button>
+  </div>
+
+  <div role="tablist" style="display: flex; gap: 4px; padding: 0; background: transparent; border-radius: 999px">
+    <sc-for list="{{tabs}}" as="t" hint-placeholder-count="3">
+      <button role="tab" aria-selected="{{t.sel}}" class="press" onClick="{{t.pick}}" style="flex: 1; height: 36px; border: 0; border-radius: 999px; background: {{t.bg}}; color: {{t.ink}}; font: 600 13px Manrope, sans-serif; cursor: pointer; box-shadow: {{t.shadow}}">{{t.label}}</button>
+    </sc-for>
+  </div>
+
+  <sc-if value="{{isProfile}}" hint-placeholder-val="{{true}}">
+    <div class="tab" style="display: flex; flex-direction: column; gap: 12px">
+      <div style="background: #ffffff; border-radius: 22px; padding: 16px 16px 16px 18px; display: flex; align-items: center; gap: 12px; box-shadow: 0 0 0 1px #ececee">
+        <div style="flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0">
+          <span style="font: 600 20px 'Inter Tight', sans-serif; letter-spacing: -0.02em">Priya Raman</span>
+          <span style="font-size: 14px; color: #8e8e93">priya.raman.dev@gmail.com</span>
+        </div>
+        <div style="width: 48px; height: 48px; border-radius: 999px; padding: 3px; background: conic-gradient(#4aa3ff,#a78bfa,#f472b6,#fbbf24,#4aa3ff); flex: none"><div style="width: 100%; height: 100%; border-radius: 999px; background: #eaf2ff; border: 2px solid #fff; box-sizing: border-box; color: #1d5fd1; display: grid; place-items: center; font: 700 15px 'Inter Tight', sans-serif">PR</div></div>
+      </div>
+      <div style="background: #ffffff; border-radius: 20px; padding: 4px 16px 8px">
+        <div class="h" style="padding-left: 0">Details</div>
+        <div class="r"><span class="k" style="width: 84px">Phone</span><span class="v" style="flex: 1">+91 98400 12345</span></div>
+        <div class="r"><span class="k" style="width: 84px">College</span><span class="v" style="flex: 1">Coromandel Inst. of Tech.</span></div>
+        <div class="r"><span class="k" style="width: 84px">Degree</span><span class="v" style="flex: 1">B.Tech CSE · 2027</span></div>
+        <div class="r"><span class="k" style="width: 84px">Skills</span><span class="v" style="flex: 1">TypeScript, React, Python</span></div>
+      </div>
+      <div style="background: #ffffff; border-radius: 20px; padding: 4px 16px 8px">
+        <div class="h" style="padding-left: 0">Learned</div>
+        <div class="r"><span class="k" style="width: 84px">T-shirt</span><span class="v" style="flex: 1">M</span><span class="k">3 forms</span></div>
+        <div class="r"><span class="k" style="width: 84px">Heard via</span><span class="v" style="flex: 1">LinkedIn</span><span class="k">2 forms</span></div>
+        <div class="r">
+          <span class="k" style="width: 84px">Experience</span>
+          <span class="v" style="flex: 1">{{experienceLabel}}</span>
+          <a href="./Profile.dc.html" class="k" style="color: #1d5fd1">Manage in Profile</a>
+        </div>
+      </div>
+      <div style="background: #ffffff; border-radius: 20px; padding: 4px 16px 6px">
+        <div class="h" style="padding-left: 0">Sources</div>
+        <div class="r" style="padding: 10px 0"><span style="width: 36px; height: 36px; border-radius: 12px; background: #f4f4f4; display: grid; place-items: center; flex: none"><svg fill="none" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 7.99976L14.0518 11.5596C12.747 12.1468 11.253 12.1468 9.94818 11.5596L2.5 7.99976" stroke="#111111" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path><path d="M9 4H15C18.2998 4 19.9497 4 20.9749 5.02513C22 6.05025 22 7.70017 22 11V13C22 16.2998 22 17.9497 20.9749 18.9749C19.9497 20 18.2998 20 15 20H9C5.70017 20 4.05025 20 3.02513 18.9749C2 17.9497 2 16.2998 2 13V11C2 7.70017 2 6.05025 3.02513 5.02513C4.05025 4 5.70017 4 9 4Z" stroke="#111111" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg></span><div style="flex: 1; display: flex; flex-direction: column"><span class="v">Google</span><span class="k">Gmail, Drive, Contacts, Calendar</span></div><span style="display: inline-flex; align-items: center; gap: 4px; height: 26px; padding: 0 10px 0 7px; border-radius: 8px; background: #e9f8ef; color: #0f8a46; font: 600 12px 'Inter Tight', sans-serif"><svg fill="none" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22C17.5228 22 22 17.5228 22 12Z" stroke="#0f8a46" stroke-width="2"></path><path d="M8 12.5L10.5 15L16 9" stroke="#0f8a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>Connected</span></div>
+        <div class="r" style="padding: 10px 0"><span style="width: 36px; height: 36px; border-radius: 12px; background: #f4f4f4; display: grid; place-items: center; flex: none"><svg fill="none" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 20.5675C6.57143 21.7248 3.71429 20.5675 2 17" stroke="#111111" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path><path d="M10 22V18.7579C10 18.1596 10.1839 17.6396 10.4804 17.1699C10.6838 16.8476 10.5445 16.3904 10.1771 16.2894C7.13394 15.4528 5 14.1077 5 9.64606C5 8.48611 5.38005 7.39556 6.04811 6.4464C6.21437 6.21018 6.29749 6.09208 6.31748 5.9851C6.33746 5.87813 6.30272 5.73852 6.23322 5.45932C5.95038 4.32292 5.96871 3.11619 6.39322 2.02823C6.39322 2.02823 7.27042 1.74242 9.26698 2.98969C9.72282 3.27447 9.95075 3.41686 10.1515 3.44871C10.3522 3.48056 10.6206 3.41384 11.1573 3.28041C11.8913 3.09795 12.6476 3 13.5 3C14.3524 3 15.1087 3.09795 15.8427 3.28041C16.3794 3.41384 16.6478 3.48056 16.8485 3.44871C17.0493 3.41686 17.2772 3.27447 17.733 2.98969C19.7296 1.74242 20.6068 2.02823 20.6068 2.02823C21.0313 3.11619 21.0496 4.32292 20.7668 5.45932C20.6973 5.73852 20.6625 5.87813 20.6825 5.9851C20.7025 6.09207 20.7856 6.21019 20.9519 6.4464C21.6199 7.39556 22 8.48611 22 9.64606C22 14.1077 19.8661 15.4528 16.8229 16.2894C16.4555 16.3904 16.3162 16.8476 16.5196 17.1699C16.8161 17.6396 17 18.1596 17 18.7579V22" stroke="#111111" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg></span><div style="flex: 1; display: flex; flex-direction: column"><span class="v">GitHub</span><span class="k">priyaraman</span></div><span style="display: inline-flex; align-items: center; gap: 4px; height: 26px; padding: 0 10px 0 7px; border-radius: 8px; background: #e9f8ef; color: #0f8a46; font: 600 12px 'Inter Tight', sans-serif"><svg fill="none" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22C17.5228 22 22 17.5228 22 12Z" stroke="#0f8a46" stroke-width="2"></path><path d="M8 12.5L10.5 15L16 9" stroke="#0f8a46" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>Connected</span></div>
+        <div class="r" style="padding: 10px 0"><span style="width: 36px; height: 36px; border-radius: 12px; background: #f4f4f4; display: grid; place-items: center; flex: none"><svg fill="none" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7L16 7" stroke="#111111" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path><path d="M8 11L12 11" stroke="#111111" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path><path d="M13 21.5V21C13 18.1716 13 16.7574 13.8787 15.8787C14.7574 15 16.1716 15 19 15H19.5M20 13.3431V10C20 6.22876 20 4.34315 18.8284 3.17157C17.6569 2 15.7712 2 12 2C8.22877 2 6.34315 2 5.17157 3.17157C4 4.34314 4 6.22876 4 10L4 14.5442C4 17.7892 4 19.4117 4.88607 20.5107C5.06508 20.7327 5.26731 20.9349 5.48933 21.1139C6.58831 22 8.21082 22 11.4558 22C12.1614 22 12.5141 22 12.8372 21.886C12.9044 21.8623 12.9702 21.835 13.0345 21.8043C13.3436 21.6564 13.593 21.407 14.0919 20.9081L18.8284 16.1716C19.4065 15.5935 19.6955 15.3045 19.8478 14.9369C20 14.5694 20 14.1606 20 13.3431Z" stroke="#111111" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg></span><div style="flex: 1; display: flex; flex-direction: column"><span class="v">Documents</span><span class="k">Resume, mark sheets</span></div><button aria-label="Upload a document" class="press" style="width: 32px; height: 32px; border: 0; border-radius: 999px; background: #f4f4f4; display: grid; place-items: center; cursor: pointer; box-shadow: inset 0 0 0 1px #e4e4e7"><svg fill="none" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.001 4.00101V20.001" stroke="#111111" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><path d="M20.001 12.001L4.00098 12.001" stroke="#111111" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg></button></div>
+        </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{isHistory}}" hint-placeholder-val="{{false}}">
+    <div class="tab" style="display: flex; flex-direction: column; gap: 12px">
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+        <div style="background: #ffffff; border-radius: 20px; padding: 16px">
+          <div class="k">Time saved</div>
+          <div style="display: flex; align-items: baseline; gap: 4px; margin-top: 6px"><span style="font: 600 40px 'Inter Tight', sans-serif; letter-spacing: -0.04em; line-height: 1">47</span><span style="color: #6b6b73">min</span></div>
+        </div>
+        <div style="background: #ffffff; border-radius: 20px; padding: 16px">
+          <div class="k">Forms filled</div>
+          <div style="margin-top: 6px; font: 600 40px 'Inter Tight', sans-serif; letter-spacing: -0.04em; line-height: 1">9</div>
+        </div>
+      </div>
+      <div style="background: #ffffff; border-radius: 20px; padding: 4px 16px 8px">
+        <sc-for list="{{history}}" as="h" hint-placeholder-count="6">
+          <div class="r" style="padding: 10px 0">
+            <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+              <span class="v" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{h.title}}</span>
+              <span class="k">{{h.site}} · {{h.type}}</span>
+            </div>
+            <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 2px; flex: none">
+              <span style="font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums">{{h.boxes}} boxes</span>
+              <span class="k">{{h.when}}</span>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{isSettings}}" hint-placeholder-val="{{false}}">
+    <div class="tab" style="display: flex; flex-direction: column; gap: 12px">
+      <div style="background: #ffffff; border-radius: 20px; padding: 4px 16px">
+        <sc-if value="{{settingError}}" hint-placeholder-val="{{false}}"><div role="status" style="color: #b42318">{{settingError}}</div></sc-if>
+        <sc-for list="{{toggles}}" as="o" hint-placeholder-count="3">
+          <div class="r" style="min-height: 52px">
+            <span class="v" style="flex: 1">{{o.label}}</span>
+            <button role="switch" aria-checked="{{o.on}}" aria-label="{{o.label}}" onClick="{{o.flip}}" class="press" style="width: 44px; height: 26px; border: 0; border-radius: 999px; background: {{o.track}}; padding: 3px; cursor: pointer; display: flex">
+              <span class="knob" style="width: 20px; height: 20px; border-radius: 999px; background: #ffffff; box-shadow: 0 1px 2px rgb(11 11 12/.2); transform: {{o.x}}"></span>
+            </button>
+          </div>
+        </sc-for>
+      </div>
+      <div style="background: #ffffff; border-radius: 20px; padding: 4px 16px 8px">
+        <div class="h" style="padding-left: 0">Privacy</div>
+        <div class="r"><svg fill="none" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z" stroke="#13734a" stroke-width="1.5"></path><path d="M12 13C13.1046 13 14 12.1046 14 11C14 9.89543 13.1046 9 12 9C10.8954 9 10 9.89543 10 11C10 12.1046 10.8954 13 12 13ZM12 13L12 16" stroke="#13734a" stroke-linecap="round" stroke-width="1.5"></path></svg><span class="v" style="flex: 1">Read-only Google access</span></div>
+        <div class="r"><svg fill="none" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4999 16.5V8.5C20.4999 6.14298 20.4999 4.96447 19.7676 4.23223C19.0354 3.5 17.8569 3.5 15.4999 3.5H8.49988C6.14286 3.5 4.96434 3.5 4.23211 4.23223C3.49988 4.96447 3.49988 6.14298 3.49988 8.5V16.5" stroke="#13734a" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path><path d="M21.9841 20.5H2.01567C1.63273 20.5 1.38367 20.1088 1.55493 19.7764L3.49988 16.5H20.4999L22.4448 19.7764C22.6161 20.1088 22.367 20.5 21.9841 20.5Z" stroke="#13734a" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg><span class="v" style="flex: 1">Profile stays on this laptop</span></div>
+        <div class="r"><svg fill="none" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22C17.5228 22 22 17.5228 22 12Z" stroke="#13734a" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path><path d="M14.9994 15L12 12.0003M12 12.0003L9 9M12 12.0003L9.00064 15M12 12.0003L15 9" stroke="#13734a" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg><span class="v" style="flex: 1">Never submits a form</span></div>
+        <div class="r"><svg fill="none" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7L16 7" stroke="#8a5300" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path><path d="M8 11L12 11" stroke="#8a5300" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path><path d="M13 21.5V21C13 18.1716 13 16.7574 13.8787 15.8787C14.7574 15 16.1716 15 19 15H19.5M20 13.3431V10C20 6.22876 20 4.34315 18.8284 3.17157C17.6569 2 15.7712 2 12 2C8.22877 2 6.34315 2 5.17157 3.17157C4 4.34314 4 6.22876 4 10L4 14.5442C4 17.7892 4 19.4117 4.88607 20.5107C5.06508 20.7327 5.26731 20.9349 5.48933 21.1139C6.58831 22 8.21082 22 11.4558 22C12.1614 22 12.5141 22 12.8372 21.886C12.9044 21.8623 12.9702 21.835 13.0345 21.8043C13.3436 21.6564 13.593 21.407 14.0919 20.9081L18.8284 16.1716C19.4065 15.5935 19.6955 15.3045 19.8478 14.9369C20 14.5694 20 14.1606 20 13.3431Z" stroke="#8a5300" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg><span class="v" style="flex: 1">Documents read once by Gemini</span></div>
+      </div>
+      <div style="background: #ffffff; border-radius: 20px; padding: 4px 16px">
+        <button class="r press" style="width: 100%; border-left: 0; border-right: 0; border-bottom: 0; background: transparent; font: 600 14px Manrope, sans-serif; cursor: pointer; padding: 0; text-align: left; display: flex; align-items: center; gap: 12px; min-height: 48px"><svg fill="none" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.99969 17.0002C2.99969 17.9302 2.99969 18.3952 3.10192 18.7767C3.37932 19.8119 4.18796 20.6206 5.22324 20.898C5.60474 21.0002 6.06972 21.0002 6.99969 21.0002L16.9997 21.0002C17.9297 21.0002 18.3947 21.0002 18.7762 20.898C19.8114 20.6206 20.6201 19.8119 20.8975 18.7767C20.9997 18.3952 20.9997 17.9302 20.9997 17.0002" stroke="#111111" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path><path d="M16.4998 11.5002C16.4998 11.5002 13.1856 16.0002 11.9997 16.0002C10.8139 16.0002 7.49976 11.5002 7.49976 11.5002M11.9997 15.0002V3.00016" stroke="#111111" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg>Export profile</button>
+        <button class="r press" style="width: 100%; border-left: 0; border-right: 0; border-bottom: 0; background: transparent; font: 600 14px Manrope, sans-serif; cursor: pointer; padding: 0; text-align: left; display: flex; align-items: center; gap: 12px; min-height: 48px"><svg fill="none" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 8.04045C15.4588 6.87972 15.3216 6.15451 14.8645 5.58671C14.2114 4.77536 13.0944 4.52064 10.8605 4.01121L9.85915 3.78286C6.4649 3.00882 4.76777 2.6218 3.63388 3.51317C2.5 4.40454 2.5 6.1257 2.5 9.56803V14.432C2.5 17.8743 2.5 19.5955 3.63388 20.4868C4.76777 21.3782 6.4649 20.9912 9.85915 20.2171L10.8605 19.9888C13.0944 19.4794 14.2114 19.2246 14.8645 18.4133C15.3216 17.8455 15.4588 17.1203 15.5 15.9595" stroke="#111111" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path><path d="M18.5 9.01172C18.5 9.01172 21.5 11.2212 21.5 12.0117C21.5 12.8023 18.5 15.0117 18.5 15.0117M21 12.0117H8.49998" stroke="#111111" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg>Disconnect Google</button>
+        <button class="r press" style="width: 100%; border-left: 0; border-right: 0; border-bottom: 0; background: transparent; font: 600 14px Manrope, sans-serif; cursor: pointer; padding: 0; text-align: left; display: flex; align-items: center; gap: 12px; min-height: 48px; color: #b42318"><svg fill="none" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.8516 16.3743L19.5 6H4.5L5.14839 16.3743C5.315 19.0401 5.39831 20.373 6.26426 21.1865C7.13021 22 8.46571 22 11.1367 22H12.8633C15.5343 22 16.8698 22 17.7357 21.1865C18.6017 20.373 18.685 19.0401 18.8516 16.3743Z" stroke="#b42318" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path><path d="M16 6H21M16 6L15.3778 4.34082C15.0007 3.33524 14.8122 2.83245 14.4402 2.50292C14.3213 2.39765 14.1904 2.3069 14.0501 2.2326C13.6109 2 13.074 2 12 2C10.926 2 10.3891 2 9.9499 2.2326C9.8096 2.3069 9.67865 2.39765 9.55982 2.50292C9.18783 2.83245 8.99928 3.33524 8.62219 4.34082L8 6M16 6H8M3 6H8" stroke="#b42318" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path><path d="M9.5 11V17M14.5 11V17" stroke="#b42318" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg>Delete everything</button>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":400,"height":900}}'>
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.state = { tab: 'history', opts: { pill: true, cards: false, learn: window.FillExperience.learningEnabled() }, settingError: '', years: window.FillExperience.read() };
+    this.refreshExperience = () => this.setState({
+      years: window.FillExperience.read(),
+      opts: { ...this.state.opts, learn: window.FillExperience.learningEnabled() }
+    });
+  }
+  componentDidMount() {
+    window.addEventListener('focus', this.refreshExperience);
+    window.addEventListener('storage', this.refreshExperience);
+    window.addEventListener('pageshow', this.refreshExperience);
+  }
+  componentWillUnmount() {
+    window.removeEventListener('focus', this.refreshExperience);
+    window.removeEventListener('storage', this.refreshExperience);
+    window.removeEventListener('pageshow', this.refreshExperience);
+  }
+  renderVals() {
+    const s = this.state;
+    const tabs = [['profile', 'Profile'], ['history', 'History'], ['settings', 'Settings']].map(([id, label]) => {
+      const sel = s.tab === id;
+      return { label, sel, bg: sel ? '#e8f2ff' : 'transparent', ink: sel ? '#2f7df6' : '#8e8e93', shadow: 'none', pick: () => this.setState({ tab: id }) };
+    });
+    const toggles = [['pill', 'Show on forms'], ['cards', 'Open with cards'], ['learn', 'Learn from my changes']].map(([id, label]) => {
+      const on = s.opts[id];
+      return { label, on, track: on ? '#2f7df6' : '#d4d4d8', x: on ? 'translateX(18px)' : 'translateX(0)', flip: () => {
+        if (id === 'learn' && !window.FillExperience.setLearningEnabled(!on)) {
+          this.setState({ settingError: 'Couldn’t save the learning preference.' });
+          return;
+        }
+        this.setState({ opts: { ...s.opts, [id]: !on }, settingError: '' });
+      } };
+    });
+    return {
+      tabs, toggles, settingError: s.settingError,
+      experienceLabel: s.years === null ? 'No saved experience' : s.years + (s.years === 1 ? ' year' : ' years'),
+      isProfile: s.tab === 'profile', isHistory: s.tab === 'history', isSettings: s.tab === 'settings',
+      history: [
+        { title: 'Product Engineering Intern', site: 'lumenlabs.in', type: 'Job', boxes: 11, when: 'Today' },
+        { title: 'Hackfest 2027 registration', site: 'Google Forms', type: 'Event', boxes: 8, when: 'Yesterday' },
+        { title: 'Merit scholarship 2027', site: 'tally.so', type: 'College', boxes: 14, when: '16 Dec' },
+        { title: 'Goa trip RSVP', site: 'Typeform', type: 'Trip', boxes: 6, when: '12 Dec' },
+        { title: 'Orbit beta waitlist', site: 'orbitapp.io', type: 'Sign-up', boxes: 2, when: '9 Dec' },
+        { title: 'Design intern, Kite', site: 'Jotform', type: 'Job', boxes: 12, when: '4 Dec' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Install and sign in</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<script src="./auth.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.press{transition:transform 100ms cubic-bezier(.23,1,.32,1),background-color 120ms}
+.press:active{transform:scale(.97)}
+.pop{animation:pop 420ms cubic-bezier(.32,.72,0,1) both;transform-origin:90% 0}
+@keyframes pop{from{opacity:0;transform:translateY(-6px) scale(.96)}}
+input::placeholder{color:#8a8a92}
+a{color:#0b0b0c}a:hover{color:#1d5fd1}
+@media (prefers-reduced-motion: reduce){.pop{animation:none}}
+.stack{box-shadow:0 1px 2px rgb(0 0 0/.04), 0 14px 34px rgb(0 0 0/.06)!important}
+.go{background:linear-gradient(180deg,#58adff 0%,#2b8cf7 100%);color:#fff}
+.rb{display:grid;place-items:center;border:0;border-radius:999px;background:#b5b5b8;color:#fff;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 440px; height: 780px; box-sizing: border-box; background: #f2f2f2; font-family: Manrope, system-ui, sans-serif; color: #0b0b0c; font-size: 14px; position: relative">
+  <div style="height: 52px; display: flex; align-items: center; gap: 10px; padding: 0 14px; background: #f6f6f7; border-bottom: 1px solid #f0f0f1">
+    <div style="flex: 1; height: 32px; border-radius: 999px; background: #ffffff; display: flex; align-items: center; gap: 8px; padding: 0 12px; color: #6b6b73; font-size: 13px">
+      <svg fill="none" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z" stroke="currentColor" stroke-width="1.5"></path><path d="M12 13C13.1046 13 14 12.1046 14 11C14 9.89543 13.1046 9 12 9C10.8954 9 10 9.89543 10 11C10 12.1046 10.8954 13 12 13ZM12 13L12 16" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"></path></svg>
+      careers.lumenlabs.in
+    </div>
+    <button aria-label="Extensions" style="width: 32px; height: 32px; border: 0; border-radius: 999px; background: transparent; display: grid; place-items: center; color: #6b6b73">
+      <svg fill="none" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.828 6.00096C12.9388 5.68791 12.999 5.35099 12.999 5C12.999 3.34315 11.6559 2 9.99904 2C8.34219 2 6.99904 3.34315 6.99904 5C6.99904 5.35099 7.05932 5.68791 7.17008 6.00096C4.88532 6.0093 3.66601 6.09039 2.87772 6.87868C2.08951 7.66689 2.00836 8.88603 2 11.1704C2.31251 11.06 2.64876 11 2.99904 11C4.6559 11 5.99904 12.3431 5.99904 14C5.99904 15.6569 4.6559 17 2.99904 17C2.64876 17 2.31251 16.94 2 16.8296C2.00836 19.114 2.08951 20.3331 2.87772 21.1213C3.66593 21.9095 4.88508 21.9907 7.16941 21.999C7.05908 21.6865 6.99904 21.3503 6.99904 21C6.99904 19.3431 8.34219 18 9.99904 18C11.6559 18 12.999 19.3431 12.999 21C12.999 21.3503 12.939 21.6865 12.8287 21.999C15.113 21.9907 16.3322 21.9095 17.1204 21.1213C17.9086 20.333 17.9897 19.1137 17.9981 16.829C18.3111 16.9397 18.648 17 18.999 17C20.6559 17 21.999 15.6569 21.999 14C21.999 12.3431 20.6559 11 18.999 11C18.648 11 18.3111 11.0603 17.9981 11.171C17.9897 8.88627 17.9086 7.66697 17.1204 6.87868C16.3321 6.09039 15.1128 6.0093 12.828 6.00096Z" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5"></path></svg>
+    </button>
+    <button aria-label="Fill" class="press" style="width: 32px; height: 32px; border: 0; border-radius: 10px; background: #262626; display: grid; place-items: center; box-shadow: 0 0 0 3px #f2f2f2, 0 0 0 5px #2f7df6">
+      <svg fill="none" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2L15.5387 4.39157C15.9957 6.42015 17.5798 8.00431 19.6084 8.46127L22 9L19.6084 9.53873C17.5798 9.99569 15.9957 11.5798 15.5387 13.6084L15 16L14.4613 13.6084C14.0043 11.5798 12.4202 9.99569 10.3916 9.53873L8 9L10.3916 8.46127C12.4201 8.00431 14.0043 6.42015 14.4613 4.39158L15 2Z" stroke="#ffffff" stroke-linejoin="round" stroke-width="1.5"></path><path d="M7 12L7.38481 13.7083C7.71121 15.1572 8.84275 16.2888 10.2917 16.6152L12 17L10.2917 17.3848C8.84275 17.7112 7.71121 18.8427 7.38481 20.2917L7 22L6.61519 20.2917C6.28879 18.8427 5.15725 17.7112 3.70827 17.3848L2 17L3.70827 16.6152C5.15725 16.2888 6.28879 15.1573 6.61519 13.7083L7 12Z" stroke="#ffffff" stroke-linejoin="round" stroke-width="1.5"></path></svg>
+    </button>
+  </div>
+
+  <div class="pop stack" style="position: absolute; top: 72px; right: 22px; width: 356px; box-sizing: border-box; background: #ffffff; border-radius: 32px; box-shadow: 0 1px 2px rgb(0 0 0/.04), 0 14px 34px rgb(0 0 0/.06); padding: 22px; display: flex; flex-direction: column; gap: 16px">
+    <div style="display: flex; align-items: center; gap: 10px">
+      <div style="width: 36px; height: 36px; border-radius: 12px; background: #262626; display: grid; place-items: center">
+        <svg fill="none" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2L15.5387 4.39157C15.9957 6.42015 17.5798 8.00431 19.6084 8.46127L22 9L19.6084 9.53873C17.5798 9.99569 15.9957 11.5798 15.5387 13.6084L15 16L14.4613 13.6084C14.0043 11.5798 12.4202 9.99569 10.3916 9.53873L8 9L10.3916 8.46127C12.4201 8.00431 14.0043 6.42015 14.4613 4.39158L15 2Z" stroke="#ffffff" stroke-linejoin="round" stroke-width="1.5"></path><path d="M7 12L7.38481 13.7083C7.71121 15.1572 8.84275 16.2888 10.2917 16.6152L12 17L10.2917 17.3848C8.84275 17.7112 7.71121 18.8427 7.38481 20.2917L7 22L6.61519 20.2917C6.28879 18.8427 5.15725 17.7112 3.70827 17.3848L2 17L3.70827 16.6152C5.15725 16.2888 6.28879 15.1573 6.61519 13.7083L7 12Z" stroke="#ffffff" stroke-linejoin="round" stroke-width="1.5"></path></svg>
+      </div>
+      <span style="font-family: 'Inter Tight', sans-serif; font-weight: 600; font-size: 16px; letter-spacing: -0.02em">Fill</span>
+    </div>
+    <h1 style="margin: 0; font-family: 'Inter Tight', sans-serif; font-weight: 600; font-size: 28px; font-weight: 700; line-height: 1.12; letter-spacing: -0.03em">Never type a form again.</h1>
+
+    <button class="press" onClick="{{signIn}}" style="height: 56px; border: 0; border-radius: 999px; background: linear-gradient(180deg,#58adff 0%,#2b8cf7 100%); color: #ffffff; font: 600 15px Manrope, sans-serif; display: flex; align-items: center; justify-content: center; gap: 10px; cursor: pointer">
+      <span style="width: 22px; height: 22px; border-radius: 999px; background: #ffffff; display: grid; place-items: center">
+        <svg width="14" height="14" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.9 6.1C12.4 13.7 17.7 9.5 24 9.5z"></path><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.7 6c4.5-4.2 6.9-10.3 6.9-17.7z"></path><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C.9 16.6 0 20.2 0 24s.9 7.4 2.6 10.7l7.9-6.1z"></path><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.7-6c-2.2 1.5-5 2.3-8.2 2.3-6.3 0-11.6-4.2-13.5-9.9l-7.9 6.1C6.6 42.6 14.6 48 24 48z"></path></svg>
+      </span>
+      {{signLabel}}
+    </button>
+
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <span style="display: flex; align-items: center; gap: 6px; font: 600 13px 'Inter Tight', sans-serif; color: #8e8e93"><svg fill="none" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z" stroke="#8e8e93" stroke-width="1.5"></path><path d="M12 13C13.1046 13 14 12.1046 14 11C14 9.89543 13.1046 9 12 9C10.8954 9 10 9.89543 10 11C10 12.1046 10.8954 13 12 13ZM12 13L12 16" stroke="#8e8e93" stroke-linecap="round" stroke-width="1.5"></path></svg>Read-only</span>
+      <div style="display: flex; flex-wrap: nowrap; gap: 4px"><span style="display: inline-flex; align-items: center; gap: 5px; height: 30px; padding: 0 8px 0 6px; border-radius: 9px; background: #f4f4f4; font: 600 12px 'Inter Tight', sans-serif; color: #3a3a3c"><svg fill="none" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 7.99976L14.0518 11.5596C12.747 12.1468 11.253 12.1468 9.94818 11.5596L2.5 7.99976" stroke="#3a3a3c" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path><path d="M9 4H15C18.2998 4 19.9497 4 20.9749 5.02513C22 6.05025 22 7.70017 22 11V13C22 16.2998 22 17.9497 20.9749 18.9749C19.9497 20 18.2998 20 15 20H9C5.70017 20 4.05025 20 3.02513 18.9749C2 17.9497 2 16.2998 2 13V11C2 7.70017 2 6.05025 3.02513 5.02513C4.05025 4 5.70017 4 9 4Z" stroke="#3a3a3c" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg>Gmail</span><span style="display: inline-flex; align-items: center; gap: 5px; height: 30px; padding: 0 8px 0 6px; border-radius: 9px; background: #f4f4f4; font: 600 12px 'Inter Tight', sans-serif; color: #3a3a3c"><svg fill="none" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7L16 7" stroke="#3a3a3c" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path><path d="M8 11L12 11" stroke="#3a3a3c" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path><path d="M13 21.5V21C13 18.1716 13 16.7574 13.8787 15.8787C14.7574 15 16.1716 15 19 15H19.5M20 13.3431V10C20 6.22876 20 4.34315 18.8284 3.17157C17.6569 2 15.7712 2 12 2C8.22877 2 6.34315 2 5.17157 3.17157C4 4.34314 4 6.22876 4 10L4 14.5442C4 17.7892 4 19.4117 4.88607 20.5107C5.06508 20.7327 5.26731 20.9349 5.48933 21.1139C6.58831 22 8.21082 22 11.4558 22C12.1614 22 12.5141 22 12.8372 21.886C12.9044 21.8623 12.9702 21.835 13.0345 21.8043C13.3436 21.6564 13.593 21.407 14.0919 20.9081L18.8284 16.1716C19.4065 15.5935 19.6955 15.3045 19.8478 14.9369C20 14.5694 20 14.1606 20 13.3431Z" stroke="#3a3a3c" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg>Drive</span><span style="display: inline-flex; align-items: center; gap: 5px; height: 30px; padding: 0 8px 0 6px; border-radius: 9px; background: #f4f4f4; font: 600 12px 'Inter Tight', sans-serif; color: #3a3a3c"><svg fill="none" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.5 7C18.5 9.20914 16.7091 11 14.5 11C12.2909 11 10.5 9.20914 10.5 7C10.5 4.79086 12.2909 3 14.5 3C16.7091 3 18.5 4.79086 18.5 7Z" stroke="#3a3a3c" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path><path d="M8 11C6.34315 11 5 9.65685 5 8C5 6.34315 6.34315 5 8 5" stroke="#3a3a3c" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path><path d="M14.5 14C9.8125 14 7 16.5 7 19C7 20.1046 7.83947 21 8.875 21H20.125C21.1605 21 22 20.1046 22 19C22 16.5 19.1875 14 14.5 14Z" stroke="#3a3a3c" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path><path d="M4 19.9992H3.5C2.67157 19.9992 2 19.2317 2 18.2849C2 16.673 3.27307 15.0612 5.5 14.3613" stroke="#3a3a3c" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg>Contacts</span><span style="display: inline-flex; align-items: center; gap: 5px; height: 30px; padding: 0 8px 0 6px; border-radius: 9px; background: #f4f4f4; font: 600 12px 'Inter Tight', sans-serif; color: #3a3a3c"><svg fill="none" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 2V6M8 2V6" stroke="#3a3a3c" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path><path d="M13 4H11C7.22876 4 5.34315 4 4.17157 5.17157C3 6.34315 3 8.22876 3 12V14C3 17.7712 3 19.6569 4.17157 20.8284C5.34315 22 7.22876 22 11 22H13C16.7712 22 18.6569 22 19.8284 20.8284C21 19.6569 21 17.7712 21 14V12C21 8.22876 21 6.34315 19.8284 5.17157C18.6569 4 16.7712 4 13 4Z" stroke="#3a3a3c" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path><path d="M3 10H21" stroke="#3a3a3c" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path><path d="M12.1258 14H12.0008M12.1258 18H12.0008M7.625 14H7.5M7.625 18H7.5M16.625 14H16.5M12.2508 14C12.2508 14.1381 12.1389 14.25 12.0008 14.25C11.8628 14.25 11.7508 14.1381 11.7508 14C11.7508 13.8619 11.8628 13.75 12.0008 13.75C12.1389 13.75 12.2508 13.8619 12.2508 14ZM12.2508 18C12.2508 18.1381 12.1389 18.25 12.0008 18.25C11.8628 18.25 11.7508 18.1381 11.7508 18C11.7508 17.8619 11.8628 17.75 12.0008 17.75C12.1389 17.75 12.2508 17.8619 12.2508 18ZM7.75 14C7.75 14.1381 7.63807 14.25 7.5 14.25C7.36193 14.25 7.25 14.1381 7.25 14C7.25 13.8619 7.36193 13.75 7.5 13.75C7.63807 13.75 7.75 13.8619 7.75 14ZM7.75 18C7.75 18.1381 7.63807 18.25 7.5 18.25C7.36193 18.25 7.25 18.1381 7.25 18C7.25 17.8619 7.36193 17.75 7.5 17.75C7.63807 17.75 7.75 17.8619 7.75 18ZM16.75 14C16.75 14.1381 16.6381 14.25 16.5 14.25C16.3619 14.25 16.25 14.1381 16.25 14C16.25 13.8619 16.3619 13.75 16.5 13.75C16.6381 13.75 16.75 13.8619 16.75 14Z" stroke="#3a3a3c" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg>Calendar</span></div>
+    </div>
+
+    <div style="display: flex; align-items: center; justify-content: space-between; padding-top: 2px">
+      <a href="#" style="display: flex; align-items: center; gap: 8px; font-weight: 600; text-decoration: none; font-size: 14px">
+        <svg fill="none" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.99994 17C2.99994 17.93 2.99994 18.395 3.10216 18.7765C3.37956 19.8117 4.18821 20.6204 5.22348 20.8978C5.60498 21 6.06997 21 6.99994 21L16.9999 21C17.9299 21 18.3949 21 18.7764 20.8978C19.8117 20.6204 20.6203 19.8117 20.8977 18.7765C20.9999 18.395 20.9999 17.93 20.9999 17" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path><path d="M16.5 7.49993C16.5 7.49993 13.1858 2.99997 12 2.99996C10.8141 2.99995 7.50002 7.49996 7.50002 7.49996M12 3.99996V16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg>
+        Upload instead
+      </a>
+      <span style="display: flex; align-items: center; gap: 6px; color: #6b6b73; font-size: 12px">
+        <svg fill="none" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4999 16.5V8.5C20.4999 6.14298 20.4999 4.96447 19.7676 4.23223C19.0354 3.5 17.8569 3.5 15.4999 3.5H8.49988C6.14286 3.5 4.96434 3.5 4.23211 4.23223C3.49988 4.96447 3.49988 6.14298 3.49988 8.5V16.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path><path d="M21.9841 20.5H2.01567C1.63273 20.5 1.38367 20.1088 1.55493 19.7764L3.49988 16.5H20.4999L22.4448 19.7764C22.6161 20.1088 22.367 20.5 21.9841 20.5Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg>
+        Stays on this laptop
+      </span>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":440,"height":780}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { name: null, busy: false }; }
+  componentDidMount() { this.off = window.FillAuth && window.FillAuth.onChange(() => this.setState({ name: window.FillAuth.name() })); }
+  componentWillUnmount() { this.off && this.off(); }
+  renderVals() {
+    const s = this.state;
+    return {
+      signLabel: s.busy ? 'Opening Google…' : s.name ? 'Continue as ' + s.name.split(' ')[0] : 'Sign in with Google',
+      signIn: () => {
+        if (s.name) { location.href = 'Building.dc.html'; return; }
+        this.setState({ busy: true });
+        window.FillAuth.signIn('Building.dc.html').then((r) => { if (r && r.error) this.setState({ busy: false }); });
+      },
+    };
+  }
+}
+</script>
+</body>
+</html>

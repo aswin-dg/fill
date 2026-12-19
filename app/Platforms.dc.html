@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Works on any form</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.press{transition:transform 100ms cubic-bezier(.23,1,.32,1)}.press:active{transform:scale(.97)}
+.glow{position:relative}
+.glow::after{content:"";position:absolute;inset:-3px;border-radius:inherit;padding:2px;background:linear-gradient(100deg,#2f7df6,#8b5cf6,#ec4899,#f59e0b,#2f7df6);background-size:300% 100%;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:flow 2.4s linear infinite;pointer-events:none}
+@keyframes flow{to{background-position:-300% 0}}
+@media (prefers-reduced-motion: reduce){.glow::after{animation:none}}
+.stack{box-shadow:0 1px 2px rgb(0 0 0/.04), 0 14px 34px rgb(0 0 0/.06)!important}
+.go{background:linear-gradient(180deg,#58adff 0%,#2b8cf7 100%);color:#fff}
+.rb{display:grid;place-items:center;border:0;border-radius:999px;background:#b5b5b8;color:#fff;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 1280px; height: 600px; box-sizing: border-box; background: #f2f2f2; font-family: Manrope, system-ui, sans-serif; color: #0b0b0c; font-size: 14px; padding: 40px; display: flex; flex-direction: column; gap: 24px">
+  <h1 style="margin: 0; font-family: 'Inter Tight', sans-serif; font-weight: 600; font-size: 28px; letter-spacing: -0.025em">Any form</h1>
+  <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; flex: 1">
+
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <h2 style="margin: 0; font: 600 14px 'Inter Tight', sans-serif; color: #6b6b73">Google Forms</h2>
+      <div style="flex: 1; background: #f0ebf8; border-radius: 20px; padding: 18px; position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 10px">
+        <div style="background: #ffffff; border-radius: 10px; border-top: 8px solid #673ab7; padding: 14px 16px"><div style="font-size: 18px; font-weight: 600">Hackfest 2027</div></div>
+        <div style="background: #ffffff; border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px">
+          <span style="font-weight: 600; font-size: 13px">Track</span>
+          <span style="display: flex; align-items: center; gap: 8px; font-size: 13px"><span style="width: 14px; height: 14px; border-radius: 999px; border: 2px solid #8cc9a8; box-sizing: border-box; display: grid; place-items: center"><span style="width: 6px; height: 6px; border-radius: 999px; background: #13734a"></span></span>Developer tools</span>
+          <span style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: #6b6b73"><span style="width: 14px; height: 14px; border-radius: 999px; border: 2px solid #c4c4c8; box-sizing: border-box"></span>Fintech</span>
+        </div>
+        <div style="background: #ffffff; border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px">
+          <span style="font-weight: 600; font-size: 13px">T-shirt size</span>
+          <span style="height: 34px; border-radius: 6px; background: #fff3dc; border: 1px solid #f2c46b; display: flex; align-items: center; padding: 0 10px; font-size: 13px; font-weight: 500">M</span>
+        </div>
+        <div style="position: absolute; left: 14px; right: 14px; bottom: 14px; background: #ffffff; border-radius: 18px; padding: 10px 10px 10px 14px; display: flex; align-items: center; gap: 10px; box-shadow: 0 18px 40px rgb(11 11 12/.14)">
+          <div style="flex: 1; display: flex; flex-direction: column"><span style="font: 600 14px 'Inter Tight', sans-serif">Event sign-up</span><span style="font-size: 12px; color: #6b6b73">8 boxes · page 1 of 2</span></div>
+          <button class="press" style="height: 36px; padding: 0 16px; border: 0; border-radius: 999px; background: linear-gradient(180deg,#58adff 0%,#2b8cf7 100%); color: #ffffff; font: 600 13px Manrope, sans-serif">Fill page</button>
+        </div>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <h2 style="margin: 0; font: 600 14px 'Inter Tight', sans-serif; color: #6b6b73">Tally waitlist</h2>
+      <div style="flex: 1; background: #ffffff; border-radius: 20px; padding: 28px 24px; position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 14px">
+        <div style="font: 700 22px Manrope, sans-serif; letter-spacing: -0.02em">Get early access to Orbit</div>
+        <div style="height: 1px; background: #ececee"></div>
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <span style="font-weight: 600; font-size: 13px">Email</span>
+          <span class="glow" style="height: 40px; border-radius: 8px; background: #e8f6ee; border: 1px solid #8cc9a8; display: flex; align-items: center; padding: 0 12px; font-size: 13px; font-weight: 500">priya.raman.dev@gmail.com</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <span style="font-weight: 600; font-size: 13px">How did you hear about us?</span>
+          <span style="height: 40px; border-radius: 8px; border: 1px solid #e4e4e7; box-sizing: border-box"></span>
+        </div>
+        <div style="position: absolute; left: 14px; right: 14px; bottom: 14px; background: #ffffff; border-radius: 18px; padding: 10px 10px 10px 14px; display: flex; align-items: center; gap: 10px; box-shadow: 0 18px 40px rgb(11 11 12/.14), 0 0 0 1px rgb(11 11 12/.04)">
+          <div style="flex: 1; min-width: 0; display: flex; flex-direction: column"><span style="font: 600 14px 'Inter Tight', sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Fill with priya.raman.dev@…?</span><span style="font-size: 12px; color: #6b6b73">Waitlist · 2 boxes</span></div>
+          <button class="press" style="height: 36px; padding: 0 16px; border: 0; border-radius: 999px; background: linear-gradient(180deg,#58adff 0%,#2b8cf7 100%); color: #ffffff; font: 600 13px Manrope, sans-serif">Fill</button>
+        </div>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <h2 style="margin: 0; font: 600 14px 'Inter Tight', sans-serif; color: #6b6b73">Typeform</h2>
+      <div style="flex: 1; background: #1f2a44; border-radius: 20px; padding: 36px 28px; position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 16px; color: #ffffff">
+        <div style="font-size: 13px; color: #a9b4cc">3 →</div>
+        <div style="font: 400 22px Georgia, serif; line-height: 1.3">What’s your T-shirt size?</div>
+        <div style="display: flex; flex-direction: column; gap: 8px; width: 200px">
+          <span style="height: 38px; border-radius: 6px; border: 1px solid #55617d; display: flex; align-items: center; gap: 10px; padding: 0 10px; font-size: 14px"><span style="width: 20px; height: 20px; border-radius: 4px; border: 1px solid #8592ad; font-size: 11px; display: grid; place-items: center">A</span>S</span>
+          <span class="glow" style="height: 38px; border-radius: 6px; border: 1px solid #f2c46b; background: rgb(245 158 11/.18); display: flex; align-items: center; gap: 10px; padding: 0 10px; font-size: 14px"><span style="width: 20px; height: 20px; border-radius: 4px; background: #f59e0b; color: #1f2a44; font-size: 11px; font-weight: 700; display: grid; place-items: center">B</span>M</span>
+          <span style="height: 38px; border-radius: 6px; border: 1px solid #55617d; display: flex; align-items: center; gap: 10px; padding: 0 10px; font-size: 14px"><span style="width: 20px; height: 20px; border-radius: 4px; border: 1px solid #8592ad; font-size: 11px; display: grid; place-items: center">C</span>L</span>
+        </div>
+        <div style="position: absolute; left: 14px; right: 14px; bottom: 14px; background: #ffffff; color: #0b0b0c; border-radius: 18px; padding: 10px 10px 10px 14px; display: flex; align-items: center; gap: 10px; box-shadow: 0 18px 40px rgb(0 0 0/.3)">
+          <div style="flex: 1; display: flex; flex-direction: column"><span style="font: 600 14px 'Inter Tight', sans-serif">Question 3 of 9</span><span style="font-size: 12px; color: #6b6b73">From a past Google Form</span></div>
+          <button class="press" style="height: 36px; padding: 0 16px; border: 0; border-radius: 999px; background: linear-gradient(180deg,#58adff 0%,#2b8cf7 100%); color: #ffffff; font: 600 13px Manrope, sans-serif">Fill and next</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":600}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

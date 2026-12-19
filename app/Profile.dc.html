@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Profile card</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<script src="./experience-fact.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.press{transition:transform 100ms cubic-bezier(.23,1,.32,1)}.press:active{transform:scale(.97)}
+.r{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid #e4e4e7}
+.r:first-of-type{border-top:0}
+.k{font-size:12px;color:#6b6b73;line-height:1.3}
+.v{font-size:14px;font-weight:600;line-height:1.35}
+.s{margin-left:auto;font-size:11px;color:#6b6b73;text-align:right;flex:none;max-width:104px;line-height:1.3}
+.h{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#6b6b73;padding:10px 0 2px}
+input::placeholder{color:#8a8a92}
+.stack{box-shadow:0 1px 2px rgb(0 0 0/.04), 0 14px 34px rgb(0 0 0/.06)!important}
+.go{background:linear-gradient(180deg,#58adff 0%,#2b8cf7 100%);color:#fff}
+.rb{display:grid;place-items:center;border:0;border-radius:999px;background:#b5b5b8;color:#fff;cursor:pointer}
+  .experience-learned { padding: 8px 0; border-bottom: 1px solid #e4e4e7; }
+  .experience-controls { display: flex; flex-wrap: wrap; gap: 6px; }
+  .experience-controls button { border: 0; border-radius: 999px; padding: 7px 11px; font: 600 12px Manrope, sans-serif; cursor: pointer; background: #fff; color: #1d5fd1; }
+  .experience-controls .remove-fact { color: #b42318; }
+  .experience-edit { display: grid; gap: 8px; margin-top: 8px; }
+  .experience-edit input { width: 100%; box-sizing: border-box; padding: 8px 10px; border: 1px solid #d4d4d8; border-radius: 8px; font: inherit; }
+  .experience-status { margin: 8px 0 0; }
+</style>
+</helmet>
+<div style="width: min(360px, 100%); min-height: 980px; box-sizing: border-box; background: #ffffff; border-radius: 24px; padding: 20px; font-family: Manrope, system-ui, sans-serif; color: #0b0b0c; font-size: 14px; display: flex; flex-direction: column; gap: 14px">
+  <div style="display: flex; align-items: center; gap: 12px">
+    <div style="width: 44px; height: 44px; border-radius: 999px; background: #eaf2ff; color: #1d5fd1; display: grid; place-items: center; font: 700 16px 'Inter Tight', sans-serif">PR</div>
+    <div style="display: flex; flex-direction: column; flex: 1">
+      <h1 style="margin: 0; font-family: 'Inter Tight', sans-serif; font-weight: 600; font-size: 20px; letter-spacing: -0.022em">Priya Raman</h1>
+      <span style="font-size: 12px; color: #6b6b73">23 details · 7 sources</span>
+    </div>
+    <button aria-label="Close" class="press" style="width: 36px; height: 36px; border: 0; border-radius: 999px; background: #f4f4f4; color: #111111; display: grid; place-items: center; cursor: pointer">
+      <svg fill="none" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9991 19L5 5.00098" stroke="#0b0b0c" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path><path d="M19 5L5.00092 18.999" stroke="#0b0b0c" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg>
+    </button>
+  </div>
+
+  <div style="background: #f4f4f5; border-radius: 16px; padding: 4px 14px 6px">
+    <div class="h">Personal</div>
+    <div class="r"><div><div class="k">Name</div><div class="v">Priya Raman</div></div><div class="s">Google account</div></div>
+    <div class="r"><div><div class="k">Phone</div><div class="v">+91 98400 12345</div></div><div class="s">Contacts</div></div>
+    <div class="r"><div><div class="k">Birthday</div><div class="v">14 Mar 2005</div></div><div class="s">Contacts</div></div>
+    <div class="r"><div><div class="k">Address</div><div class="v">12 Lake View Rd, Chennai 600041</div></div><div class="s">Order email</div></div>
+  </div>
+
+  <div style="background: #f4f4f5; border-radius: 16px; padding: 4px 14px 6px">
+    <div class="h">Education</div>
+    <div class="r"><div><div class="k">College</div><div class="v">Coromandel Institute of Technology</div></div><div class="s">Admission email</div></div>
+    <div class="r"><div><div class="k">Degree</div><div class="v">B.Tech CSE · 2027</div></div><div class="s">Admission email</div></div>
+    <div class="r"><div><div class="k">Class 12</div><div class="v">92.4%</div></div><div class="s">Mark sheet, Drive</div></div>
+  </div>
+
+  <div style="background: #f4f4f5; border-radius: 16px; padding: 4px 14px 6px">
+    <div class="h">Work</div>
+    <div class="r"><div><div class="k">Skills</div><div class="v">TypeScript, React, Python</div></div><div class="s">Resume, Drive</div></div>
+    <div class="r"><div><div class="k">GitHub</div><div class="v">priyaraman · 24 repos</div></div><div class="s">GitHub</div></div>
+  </div>
+
+  <div style="background: #f4f4f5; border-radius: 16px; padding: 4px 14px 6px">
+    <div class="h">Learned</div>
+    <section class="experience-learned" aria-label="Learned experience">
+      <sc-if value="{{hasExperience}}" hint-placeholder-val="{{false}}">
+        <div class="r">
+          <div><div class="k">Years of experience</div><div class="v">{{experienceValue}}</div></div>
+          <sc-if value="{{showManage}}" hint-placeholder-val="{{false}}">
+            <div class="experience-controls" style="margin-left: auto">
+              <button type="button" onClick="{{editExperience}}">Edit</button>
+              <button class="remove-fact" type="button" onClick="{{removeExperience}}">Remove</button>
+            </div>
+          </sc-if>
+        </div>
+      </sc-if>
+      <sc-if value="{{noExperience}}" hint-placeholder-val="{{true}}"><div class="k">No saved experience yet</div></sc-if>
+      <sc-if value="{{editing}}" hint-placeholder-val="{{false}}">
+        <form class="experience-edit" onSubmit="{{saveExperience}}">
+          <label for="experience-years" class="k">New years of experience</label>
+          <input id="experience-years" inputmode="decimal" value="{{experienceDraft}}" onChange="{{changeDraft}}">
+          <div class="experience-controls">
+            <button type="submit">Save experience</button>
+            <button type="button" onClick="{{cancelEdit}}">Cancel</button>
+          </div>
+        </form>
+      </sc-if>
+      <sc-if value="{{hasExperienceStatus}}" hint-placeholder-val="{{false}}"><p class="k experience-status" role="status">{{experienceStatus}}</p></sc-if>
+    </section>
+    <div class="r"><div><div class="k">T-shirt size</div><div class="v">M</div></div><div class="s">Past Google Form</div></div>
+  </div>
+
+  <label style="display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 12px; border-radius: 12px; background: #f6f6f7">
+    <svg fill="none" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.001 4.00101V20.001" stroke="#6b6b73" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path><path d="M20.001 12.001L4.00098 12.001" stroke="#6b6b73" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg>
+    <input aria-label="Add a detail" placeholder="Add a detail" style="flex: 1; border: 0; background: transparent; font: 500 14px Manrope, sans-serif; outline: none; min-width: 0">
+  </label>
+
+  <a href="Fill.dc.html" class="press" style="height: 48px; border-radius: 999px; background: linear-gradient(180deg,#58adff 0%,#2b8cf7 100%); color: #ffffff; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 15px; text-decoration: none; flex: none">Looks right</a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":360,"height":980}}'>
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.state = { years: window.FillExperience.read(), editing: false, draft: '', status: '' };
+    this.refreshExperience = () => {
+      const years = window.FillExperience.read();
+      if (years !== this.state.years) this.setState({ years, editing: false, draft: '', status: '' });
+    };
+  }
+  componentDidMount() {
+    window.addEventListener('focus', this.refreshExperience);
+    window.addEventListener('storage', this.refreshExperience);
+    window.addEventListener('pageshow', this.refreshExperience);
+  }
+  componentWillUnmount() {
+    window.removeEventListener('focus', this.refreshExperience);
+    window.removeEventListener('storage', this.refreshExperience);
+    window.removeEventListener('pageshow', this.refreshExperience);
+  }
+  saveExperience(event) {
+    event.preventDefault();
+    const draft = this.state.draft.trim();
+    const years = Number(draft);
+    if (!/^\d+(?:\.\d+)?$/.test(draft) || !Number.isFinite(years)) {
+      this.setState({ status: 'Enter a non-negative number of years, such as 0 or 1.5.' });
+    } else if (window.FillExperience.save(years)) {
+      this.setState({ years, editing: false, draft: '', status: 'Experience updated' });
+    } else {
+      this.setState({ status: 'Couldn’t save your edit. The saved experience is unchanged.' });
+    }
+  }
+  removeExperience() {
+    if (window.FillExperience.remove()) {
+      this.setState({ years: null, editing: false, draft: '', status: 'Experience removed' });
+    } else {
+      this.setState({ status: 'Couldn’t remove the saved experience.' });
+    }
+  }
+  renderVals() {
+    const { years, editing, draft, status } = this.state;
+    return {
+      hasExperience: years !== null, noExperience: years === null,
+      experienceValue: years === null ? '' : String(years), showManage: !editing,
+      editing, experienceDraft: draft, experienceStatus: status, hasExperienceStatus: Boolean(status),
+      editExperience: () => this.setState({ editing: true, draft: String(years), status: '' }),
+      changeDraft: (event) => this.setState({ draft: event.target.value }),
+      cancelEdit: () => this.setState({ editing: false, draft: '', status: '' }),
+      saveExperience: (event) => this.saveExperience(event),
+      removeExperience: () => this.removeExperience()
+    };
+  }
+}
+</script>
+</body>
+</html>
