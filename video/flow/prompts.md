@@ -44,3 +44,5 @@ Model: Veo 3.1 Fast, reference-to-video, landscape (check `flow_list_models` for
 
 | id | prompt | media id | verdict |
 |---|---|---|---|
+| R0-a | R0 | aadb637a-b578-4960-bd34-ba2e01c6489a | strong: wide room, clock + lights visible, empty right third; sparkle watermark bottom-right |
+| R0-b | R0 | e12f2564-7c48-4ce8-a21b-7d037970548c | good: tighter, wall clock at top right, more cluttered desk |
