@@ -46,3 +46,9 @@ Model: Veo 3.1 Fast, reference-to-video, landscape (check `flow_list_models` for
 |---|---|---|---|
 | R0-a | R0 | aadb637a-b578-4960-bd34-ba2e01c6489a | strong: wide room, clock + lights visible, empty right third; sparkle watermark bottom-right |
 | R0-b | R0 | e12f2564-7c48-4ce8-a21b-7d037970548c | good: tighter, wall clock at top right, more cluttered desk |
+| K1-face | K1 (ref R0-a) | 2084b0c7-04fc-4e94-a595-5bc5960de6ac | keep: same face, glasses, hoodie; clock + lights behind |
+| K2-shoulder | K2 (ref R0-a) | af9f239f-5a59-468b-8d38-c33d69e94388 | keep: over the left shoulder (asked right); screen is a blurred page, composite real UI over it |
+| K8-leanback | K8 (ref R0-a) | 5e3fc589-5577-4866-bd11-eab9a2505046 | keep: small smile, hands on keys (not leaning back); hands clean |
+| K11-trackpad | K11 (ref R0-a) | c86a14db-3c01-4860-82da-9ea83cdf64f6 | keep: index finger on trackpad, thumb natural, fairy-light bokeh |
+
+Video plan: animate each keyframe as a start frame with Veo 3.1 Lite `veo_3_1_i2v_s_lite_6s` (6 s, 720p, 5 credits each), then free 1080p upscale on keepers.
